@@ -1,0 +1,70 @@
+
+━━━ 1. core
+    
+    105/105 passed
+    → pass
+
+━━━ 2. type bridge, attack tests
+    
+    23/23 passed
+    → pass
+
+━━━ 3. the kernel's verdict
+    105/105 kernel-decision checks passed
+    → pass
+
+━━━ 4. acceptor arithmetic
+    31/31 acceptor checks passed
+    → pass
+
+━━━ 5. golden pins and the search suites
+      pass  every committed fixture still violates its property
+      pass  a violation whose verdicts match no rule is not confirmed
+      pass  a change read on one side only is not confirmed
+      pass  a change whose after-verdict names no rule is not confirmed
+      pass  a fully claimed violation still reaches the kernel
+    
+    15/15 passed
+    3/3 committed counterexamples re-found
+    → pass
+
+━━━ 6. fixture rules vs Lean
+      tests/fixtures/rules/two-parties.rule: checked
+    93/93 Lean checks passed
+    → pass
+
+━━━ 7. acceptor against real Lean
+      scratch package reused (1 build for the mutant)
+    9/9 live acceptor checks passed
+    → pass
+
+━━━ 8. deliberate defects, each caught by its own suite
+      killed         e.suite-dropped          test_core.py                   a suite is quietly dropped from the pipeline and still reads as coverage
+      killed         p.unknown-rule           test_search_props.py           a family may name a rule that does not exist
+      killed         p.gate                   test_search_props.py           a gate may name something that is not a rule
+      killed         s.needs-change           test_search_pipeline.py        `stable-retract` is screened as if it were not a change
+      killed         s.screen-no-before       test_search_pipeline.py        a change candidate with no before-world is screened as violating
+      killed         s.scope-no-before        test_search_pipeline.py        a candidate that changed nothing is in scope anyway
+      killed         s.retract-branch         test_search_pipeline.py        a retraction is never recognised as the change in question
+      killed         s.retract-when           test_search_pipeline.py        the `when` filter is ignored on the retraction branch, so every correct rule is reported broken
+      killed         s.when-added             test_search_pipeline.py        the `when` filter is ignored on added rows
+      killed         s.duplicate              test_search_pipeline.py        a duplicate-row declaration never matches a duplicate
+      killed         s.signature-factid       test_search_pipeline.py        the fact-id leaks into the signature, so one defect is reported once per id
+      killed         s.readings-mispair       test_search_pipeline.py        the world after a change is paired with the verdicts before it, so the kernel is asked about a claim nobody made
+      killed         s.confirm-vacuous        test_search_pipeline.py        a violation the kernel was never asked about is confirmed
+      killed         s.unchecked-guard        test_counterexamples.py        a rule read on one side of a change only is confirmed
+      killed         g.retract-guard          test_search_generators.py      a row is retracted twice, a world the store refuses
+      killed         g.foreign-guard          test_search_generators.py      a collection with nothing to scope is 'made foreign' and screened unchanged
+      killed         g.limit                  test_search_generators.py      small-scope enumeration is unbounded
+      killed         g.future-empty           test_search_generators.py      a generator raises on an empty collection and ends the whole search
+      killed         g.day-attribute          test_search_generators.py      a future-dated row is dated in one domain's attribute name, so in every other domain it is the old row again
+      killed         g.scope-fields           test_search_generators.py      generated rows are not the subject's, so a rule that ignores whose record it is looks correct
+      killed         r.fixture-threshold      golden.py                      a shipped rule's threshold changes with nothing to show it
+    
+    43/44 mutants killed by the suite named for them, in 14s
+    these mutants never ran, so they measured nothing:
+      k.report-spelling: NOT APPLIED — the mutation no longer applies: 0 occurrences of its anchor in attest/kernel.py (expected exactly 1). The code moved; th
+    → FAIL (exit 1)
+
+FAILED:
+  8. deliberate defects, each caught by its own suite

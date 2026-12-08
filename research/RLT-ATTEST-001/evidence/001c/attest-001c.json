@@ -1,0 +1,471 @@
+{
+  "pin": "4a20a72d028111b7a2a51a26c24f22b6d76a6901",
+  "source_sha256": "f1454204e471b5d82c29692768d84785ac7299a0aef4db5cf9739efe4020ae6f",
+  "scope": "unmodified Kernel.check and check_source; scripted subprocess only",
+  "cases": [
+    {
+      "path": "check",
+      "case": "standard",
+      "expected": true,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "axiom-free",
+      "expected": true,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [],
+      "reason": null,
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "subset",
+      "expected": true,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "propext"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "multiline",
+      "expected": true,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "warning",
+      "expected": true,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "missing",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [],
+      "reason": "not exactly one axioms report, for this theorem: the real one may be masked or missing",
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "wrong-target",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [],
+      "reason": "not exactly one axioms report, for this theorem: the real one may be masked or missing",
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "unauthorized",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Unauthorized.test"
+      ],
+      "reason": "disallowed axioms ['Unauthorized.test']",
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "duplicate-identical",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": "not exactly one axioms report, for this theorem: the real one may be masked or missing",
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "duplicate-conflicting",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": "not exactly one axioms report, for this theorem: the real one may be masked or missing",
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "empty-entry",
+      "expected": false,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": false
+    },
+    {
+      "path": "check",
+      "case": "duplicate-axiom",
+      "expected": false,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": false
+    },
+    {
+      "path": "check",
+      "case": "empty-brackets",
+      "expected": false,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [],
+      "reason": null,
+      "match": false
+    },
+    {
+      "path": "check",
+      "case": "unanchored",
+      "expected": false,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": false
+    },
+    {
+      "path": "check",
+      "case": "trailing-text",
+      "expected": false,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": false
+    },
+    {
+      "path": "check",
+      "case": "nonzero-exit",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": "disallowed axioms []",
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "error-diagnostic",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": "invalid proof",
+      "match": true
+    },
+    {
+      "path": "check",
+      "case": "sorry-diagnostic",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": "uses sorry",
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "standard",
+      "expected": true,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "axiom-free",
+      "expected": true,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [],
+      "reason": null,
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "subset",
+      "expected": true,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "propext"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "multiline",
+      "expected": true,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "warning",
+      "expected": true,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "missing",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [],
+      "reason": "no axioms report, or more than one",
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "wrong-target",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": "the axioms report names 'Other.holds', not 'Cases.holds'",
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "unauthorized",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Unauthorized.test"
+      ],
+      "reason": "disallowed axioms ['Unauthorized.test']",
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "duplicate-identical",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [],
+      "reason": "no axioms report, or more than one",
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "duplicate-conflicting",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [],
+      "reason": "no axioms report, or more than one",
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "empty-entry",
+      "expected": false,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": false
+    },
+    {
+      "path": "check_source",
+      "case": "duplicate-axiom",
+      "expected": false,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": false
+    },
+    {
+      "path": "check_source",
+      "case": "empty-brackets",
+      "expected": false,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [],
+      "reason": null,
+      "match": false
+    },
+    {
+      "path": "check_source",
+      "case": "unanchored",
+      "expected": false,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": false
+    },
+    {
+      "path": "check_source",
+      "case": "trailing-text",
+      "expected": false,
+      "observed": true,
+      "outcome": "proved",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": null,
+      "match": false
+    },
+    {
+      "path": "check_source",
+      "case": "nonzero-exit",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": "disallowed axioms []",
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "error-diagnostic",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": "invalid proof",
+      "match": true
+    },
+    {
+      "path": "check_source",
+      "case": "sorry-diagnostic",
+      "expected": false,
+      "observed": false,
+      "outcome": "refuted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "reason": "uses sorry",
+      "match": true
+    }
+  ],
+  "matches": 26,
+  "total": 36,
+  "policy_mismatches": 10,
+  "acceptance": "PENDING"
+}

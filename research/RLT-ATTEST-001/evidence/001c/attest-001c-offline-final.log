@@ -1,0 +1,47 @@
+
+━━━ 1. core
+    
+    105/105 passed
+    → pass
+
+━━━ 2. type bridge, attack tests
+    
+    23/23 passed
+    → pass
+
+━━━ 3. the kernel's verdict
+    105/105 kernel-decision checks passed
+    → pass
+
+━━━ 4. acceptor arithmetic
+    31/31 acceptor checks passed
+    → pass
+
+━━━ 5. golden pins and the search suites
+      pass  every committed fixture still violates its property
+      pass  a violation whose verdicts match no rule is not confirmed
+      pass  a change read on one side only is not confirmed
+      pass  a change whose after-verdict names no rule is not confirmed
+      pass  a fully claimed violation still reaches the kernel
+    
+    15/15 passed
+    3/3 committed counterexamples re-found
+    → pass
+
+━━━ 6. fixture rules vs Lean
+      tests/fixtures/rules/two-parties.rule: checked
+    93/93 Lean checks passed
+    → pass
+
+━━━ 7. acceptor against real Lean
+      scratch package reused (1 build for the mutant)
+    9/9 live acceptor checks passed
+    → pass
+
+━━━ 8. deliberate defects, each caught by its own suite
+      killed         r.fixture-threshold      golden.py                      a shipped rule's threshold changes with nothing to show it
+    
+    44/44 mutants killed by the suite named for them, in 13s
+    → pass
+
+all 8 stages passed

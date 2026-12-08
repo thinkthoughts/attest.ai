@@ -1,0 +1,49 @@
+44 mutants, 4 tree(s)
+  copied 4 tree(s) in 0.5s
+  8 suite(s) green on the unmutated tree (6.2s)
+  killed         k.masked                 test_kernel_decision.py        a masked or missing axioms report is read as clean
+  killed         k.subset                 test_kernel_decision.py        an axiom outside the allowed set is accepted
+  killed         k.sorry                  test_kernel_decision.py        a proof that uses `sorry` is accepted
+  killed         k.error-word             test_kernel_decision.py        the error scan matches the path, not the diagnostic
+  killed         k.timeout                test_kernel_decision.py        a check that never finished is reported as a rejection
+  killed         k.build-closed           test_kernel_decision.py        proofs are checked against a package that did not build
+  killed         k.denylist-check         test_kernel_decision.py        a generated case file reaches Lean without the denylist reading it
+  killed         k.denylist-recheck       test_kernel_decision.py        a proof read back out of the store reaches Lean unexamined — the path whose input Attest did not write
+  killed         cs.named                 test_kernel_decision.py        a stored proof is accepted on another theorem's clean axioms report
+  killed         cs.one-report            test_kernel_decision.py        a stored proof with no report, or several, is accepted
+  killed         cs.subset                test_kernel_decision.py        a stored proof may lean on any axiom it likes
+  killed         cs.sorry                 test_kernel_decision.py        a stored proof that now uses `sorry` still re-verifies
+  killed         k.report-spelling        test_kernel_decision.py        an axiom-free proof is read as having no report at all
+  killed         k.char-literal           test_core.py                   a Lean character literal hides a kernel-skipping option
+  killed         k.native-decide          test_core.py                   `native_decide` compiles the proof away from the kernel
+  killed         k.set-option             test_core.py                   `set_option` reaches Lean, including the one that skips the kernel
+  killed         rc.empty-body            test_core.py                   an empty rule body compiles to `Prop := True`, so an Eligible-style conclusion approves everyone with a real kernel proof
+  killed         rc.says-comment          test_core.py                   a `says` sentence closes the Lean comment it is written into and the rest of the line becomes code
+  killed         rc.conclusion-ident      test_core.py                   a conclusion that is not an identifier is interpolated into the theorem statement anyway
+  killed         rc.all-steps             test_core.py                   every check that walks a rule stops at the top level, exempting whatever is written inside a `none of` — which is where a rule hides its hardest conditions
+  killed         b.surrogate              test_bridge.py                 a non-BMP string is split into surrogate halves, which Lean reads as U+0000 — so two different strings prove equal
+  killed         b.forged-schema          test_bridge.py                 a Schema.lean edited to change how a numeral reads passes as the rendering of the live schema, keeping its hash line
+  killed         t.core-imports-search    test_core.py                   the trusted core imports the untrusted search
+  killed         e.suite-dropped          test_core.py                   a suite is quietly dropped from the pipeline and still reads as coverage
+  killed         p.unknown-rule           test_search_props.py           a family may name a rule that does not exist
+  killed         p.gate                   test_search_props.py           a gate may name something that is not a rule
+  killed         s.needs-change           test_search_pipeline.py        `stable-retract` is screened as if it were not a change
+  killed         s.screen-no-before       test_search_pipeline.py        a change candidate with no before-world is screened as violating
+  killed         s.scope-no-before        test_search_pipeline.py        a candidate that changed nothing is in scope anyway
+  killed         s.retract-branch         test_search_pipeline.py        a retraction is never recognised as the change in question
+  killed         s.retract-when           test_search_pipeline.py        the `when` filter is ignored on the retraction branch, so every correct rule is reported broken
+  killed         s.when-added             test_search_pipeline.py        the `when` filter is ignored on added rows
+  killed         s.duplicate              test_search_pipeline.py        a duplicate-row declaration never matches a duplicate
+  killed         s.signature-factid       test_search_pipeline.py        the fact-id leaks into the signature, so one defect is reported once per id
+  killed         s.readings-mispair       test_search_pipeline.py        the world after a change is paired with the verdicts before it, so the kernel is asked about a claim nobody made
+  killed         s.confirm-vacuous        test_search_pipeline.py        a violation the kernel was never asked about is confirmed
+  killed         s.unchecked-guard        test_counterexamples.py        a rule read on one side of a change only is confirmed
+  killed         g.retract-guard          test_search_generators.py      a row is retracted twice, a world the store refuses
+  killed         g.foreign-guard          test_search_generators.py      a collection with nothing to scope is 'made foreign' and screened unchanged
+  killed         g.limit                  test_search_generators.py      small-scope enumeration is unbounded
+  killed         g.future-empty           test_search_generators.py      a generator raises on an empty collection and ends the whole search
+  killed         g.day-attribute          test_search_generators.py      a future-dated row is dated in one domain's attribute name, so in every other domain it is the old row again
+  killed         g.scope-fields           test_search_generators.py      generated rows are not the subject's, so a rule that ignores whose record it is looks correct
+  killed         r.fixture-threshold      golden.py                      a shipped rule's threshold changes with nothing to show it
+
+44/44 mutants killed by the suite named for them, in 12s
