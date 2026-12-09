@@ -1,0 +1,103 @@
+{
+  "decisions": [
+    {
+      "asof": "2026-10-01T00:01:00.000000000",
+      "digest": "7ea975ba85aa5bfddcf97d6ef4e1aee311314b2c45c039053188391c28e430a3",
+      "id": "dec-33da028a1fd2486f",
+      "subject": "V-ACME",
+      "verdict": "Blocked"
+    },
+    {
+      "asof": "2026-10-01T00:01:00.000000000",
+      "digest": "cadd860ecc7066d691ab21af7e27428596b385f94579ca6b59f4d68fcf706fca",
+      "id": "dec-801e74e706e14808",
+      "subject": "V-CLEAN",
+      "verdict": "not Blocked"
+    },
+    {
+      "asof": "2026-10-01T00:02:00.000000000",
+      "digest": "6c47e6c849d6ee0f68b5449cbcf265178c699d4c97909398c23926c45d18bf76",
+      "id": "dec-2096893b7e7d45c6",
+      "subject": "V-ACME",
+      "verdict": "not Blocked"
+    },
+    {
+      "asof": "2026-10-01T00:03:00.000000000",
+      "digest": "c9f9a561b5af94bba92ace55409d321c37435d16d8bcafbdff35e07c377c5ecd",
+      "id": "dec-4e504ad7e4db420e",
+      "subject": "V-CLEAN",
+      "verdict": "Blocked"
+    }
+  ],
+  "engagements": [
+    {
+      "contract": "C-100",
+      "id": "eg-1",
+      "recorded": "2026-10-01T00:00:00.000000000",
+      "source": "procurement:2026-q4",
+      "vendor": "V-ACME"
+    },
+    {
+      "contract": "C-200",
+      "id": "eg-2",
+      "recorded": "2026-10-01T00:00:00.000004000",
+      "source": "procurement:2026-q4",
+      "vendor": "V-CLEAN"
+    }
+  ],
+  "listings": [
+    {
+      "id": "ls-1",
+      "party": "LISTED-X",
+      "recorded": "2026-10-01T00:00:00.000003000",
+      "regime": "OFAC-SDN",
+      "source": "list:ofac",
+      "status": "active"
+    },
+    {
+      "id": "ls-2",
+      "party": "PARENT-Y",
+      "recorded": "2026-10-01T00:00:00.000006000",
+      "regime": "EU",
+      "source": "list:eu",
+      "status": "delisted"
+    },
+    {
+      "id": "ls-3",
+      "party": "PARENT-Y",
+      "recorded": "2026-10-01T00:02:00.000001000",
+      "regime": "UK-HMT",
+      "source": "list:uk",
+      "status": "active"
+    }
+  ],
+  "ownerships": [
+    {
+      "id": "ow-1",
+      "owned": "V-ACME",
+      "owner": "HOLDCO",
+      "recorded": "2026-10-01T00:00:00.000001000",
+      "source": "registry:uk"
+    },
+    {
+      "id": "ow-2",
+      "owned": "HOLDCO",
+      "owner": "LISTED-X",
+      "recorded": "2026-10-01T00:00:00.000002000",
+      "source": "registry:cy"
+    },
+    {
+      "id": "ow-3",
+      "owned": "V-CLEAN",
+      "owner": "PARENT-Y",
+      "recorded": "2026-10-01T00:00:00.000005000",
+      "source": "registry:de"
+    }
+  ],
+  "retractions": [
+    {
+      "id": "ow-2",
+      "retracted": "2026-10-01T00:01:00.000001000"
+    }
+  ]
+}

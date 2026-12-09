@@ -1,0 +1,108 @@
+{
+  "artifacts": {
+    "count": 3,
+    "rows": [
+      {
+        "digest": "2861f68d5f30372e6cf44bad23de87f5b4a616bb6032ef51567a885ed15019cd",
+        "id": "Sanctions.Schema@2861f68d5f30",
+        "kind": "schema-types",
+        "module": "Sanctions.Schema"
+      },
+      {
+        "digest": "8b026a29ebff269be46e9b163539114b98d4d3b419497718f62038af5a2c5150",
+        "id": "Sanctions.Rules.Sanctions.OwnedByListed@8b026a29ebff",
+        "kind": "rule-library",
+        "module": "Sanctions.Rules.Sanctions.OwnedByListed"
+      },
+      {
+        "digest": "b27624f86e1cdf3c4d4f440fcdd196578522a2ca191882a5eb58a7d1f9f519fe",
+        "id": "sanctions.owned-by-listed.rule@b27624f86e1c",
+        "kind": "rule-source",
+        "module": "sanctions.owned-by-listed.rule"
+      }
+    ]
+  },
+  "decisions": {
+    "count": 4,
+    "rows": [
+      {
+        "certificate": "15f72dccab285f0d91d335a3ccad97c1bd4e5306cd332f22729a355aeee3f8cd",
+        "id": "dec-4e504ad7e4db420e",
+        "snapshot": "c9f9a561b5af94bba92ace55409d321c37435d16d8bcafbdff35e07c377c5ecd",
+        "verdict": "Blocked"
+      },
+      {
+        "certificate": "3737368e7fcecd77ac1648cc9427401f7dad08b1fd03f2a1f93f113667efd3dc",
+        "id": "dec-2096893b7e7d45c6",
+        "snapshot": "6c47e6c849d6ee0f68b5449cbcf265178c699d4c97909398c23926c45d18bf76",
+        "verdict": "not Blocked"
+      },
+      {
+        "certificate": "9f57fe4b40f9d9961cad79553faf1440bc93a78f01828305d07164772e522ed7",
+        "id": "dec-801e74e706e14808",
+        "snapshot": "cadd860ecc7066d691ab21af7e27428596b385f94579ca6b59f4d68fcf706fca",
+        "verdict": "not Blocked"
+      },
+      {
+        "certificate": "f34bda8f3f732638d39d7d5ceb62c4f126770ffe668facc728ffcdca0574f018",
+        "id": "dec-33da028a1fd2486f",
+        "snapshot": "7ea975ba85aa5bfddcf97d6ef4e1aee311314b2c45c039053188391c28e430a3",
+        "verdict": "Blocked"
+      }
+    ]
+  },
+  "proof_links": {
+    "count": 4,
+    "rows": [
+      {
+        "decision": "dec-2096893b7e7d45c6",
+        "proof": "prf-f027447417564788"
+      },
+      {
+        "decision": "dec-33da028a1fd2486f",
+        "proof": "prf-c749f9e2fc174eba"
+      },
+      {
+        "decision": "dec-4e504ad7e4db420e",
+        "proof": "prf-354c4fa92913434a"
+      },
+      {
+        "decision": "dec-801e74e706e14808",
+        "proof": "prf-2f24f045731441bb"
+      }
+    ]
+  },
+  "proofs": {
+    "count": 4,
+    "rows": [
+      {
+        "axioms": "propext",
+        "id": "prf-2f24f045731441bb",
+        "kernel": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+        "statement": "\u00ac (Blocked snap)",
+        "theorem": "fails"
+      },
+      {
+        "axioms": "propext",
+        "id": "prf-354c4fa92913434a",
+        "kernel": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+        "statement": "Blocked snap",
+        "theorem": "holds"
+      },
+      {
+        "axioms": "propext",
+        "id": "prf-c749f9e2fc174eba",
+        "kernel": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+        "statement": "Blocked snap",
+        "theorem": "holds"
+      },
+      {
+        "axioms": "propext",
+        "id": "prf-f027447417564788",
+        "kernel": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+        "statement": "\u00ac (Blocked snap)",
+        "theorem": "fails"
+      }
+    ]
+  }
+}

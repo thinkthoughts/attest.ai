@@ -1,0 +1,13 @@
+=== SnapshotAuditV2/6c47e6c849d6.lean ===
+'Case_6c47e6c849d6.fails' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_6c47e6c849d6' does not depend on any axioms
+=== SnapshotAuditV2/7ea975ba85aa.lean ===
+'Case_7ea975ba85aa.holds' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_7ea975ba85aa' does not depend on any axioms
+=== SnapshotAuditV2/c9f9a561b5af.lean ===
+'Case_c9f9a561b5af.holds' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_c9f9a561b5af' does not depend on any axioms
+=== SnapshotAuditV2/cadd860ecc70.lean ===
+'Case_cadd860ecc70.fails' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_cadd860ecc70' does not depend on any axioms
+KERNEL SNAPSHOT EQUALITY: 4/4 PASS

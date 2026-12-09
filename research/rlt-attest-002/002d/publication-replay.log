@@ -1,0 +1,83 @@
+002a/generated-cases.sha256: OK
+002a/generated-cases.txt: OK
+002a/generated-source.diff: OK
+002a/live-examples.log: OK
+002a/sanctions-trace.json: OK
+002b/artifact-hash-audit.log: OK
+002b/certificate-persistence.json: OK
+002b/certificate-persistence.log: OK
+002b/declaration-audit.log: OK
+002b/governance-links.json: OK
+002b/historical-records.json: OK
+002b/historical-snapshot-audit-v2.log: OK
+002b/historical-snapshot-audit-v3.log: OK
+002b/historical-snapshot-audit.log: OK
+002b/independent-build.log: OK
+002b/independent-lean-version.txt: OK
+002b/independent-relationship-audit.json: OK
+002b/independent-relationship-audit.log: OK
+002b/independent-snapshots.json: OK
+002b/prf-2f24f045731441bb.log: OK
+002b/prf-354c4fa92913434a.log: OK
+002b/prf-c749f9e2fc174eba.log: OK
+002b/prf-f027447417564788.log: OK
+002b/reconstructed-source.sha256: OK
+002b/record-inventory.json: OK
+002b/replay-workspace.txt: OK
+002b/snapshot-lean-diagnostic-v1.log: OK
+002b/snapshot-lean-equality-v2.log: OK
+002b/snapshot-lean-equality.log: OK
+002b/snapshot-lean-replay.log: OK
+002b/snapshot-lean-sources-v2.sha256: OK
+002b/snapshot-specification.log: OK
+002b/stored-artifacts.json: OK
+002b/stored-proofs.json: OK
+002b/timestamp-regression-v3.log: OK
+002c/complete-standing-set-audit.json: OK
+002c/complete-standing-set-audit.log: OK
+002c/historical-recheck-acceptance.log: OK
+002c/historical-recheck.json: OK
+002c/historical-recheck.log: OK
+002c/live-temporal-boundary.json: OK
+002c/live-temporal-boundary.log: OK
+002c/temporal-boundary-oracle.json: OK
+002c/temporal-boundary-oracle.log: OK
+002d/independent-lean/Cases/prf-2f24f045731441bb.lean: OK
+002d/independent-lean/Cases/prf-354c4fa92913434a.lean: OK
+002d/independent-lean/Cases/prf-c749f9e2fc174eba.lean: OK
+002d/independent-lean/Cases/prf-f027447417564788.lean: OK
+002d/independent-lean/Sanctions.lean: OK
+002d/independent-lean/Sanctions/Rules/Sanctions/OwnedByListed.lean: OK
+002d/independent-lean/Sanctions/Schema.lean: OK
+002d/independent-lean/SnapshotAuditV2/6c47e6c849d6.lean: OK
+002d/independent-lean/SnapshotAuditV2/7ea975ba85aa.lean: OK
+002d/independent-lean/SnapshotAuditV2/c9f9a561b5af.lean: OK
+002d/independent-lean/SnapshotAuditV2/cadd860ecc70.lean: OK
+002d/independent-lean/lakefile.lean: OK
+002d/independent-lean/lean-toolchain: OK
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+info: sanctions: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/5] Built Sanctions.Schema (1.1s)
+✔ [3/5] Built Sanctions.Rules.Sanctions.OwnedByListed (479ms)
+✔ [4/5] Built Sanctions (333ms)
+Build completed successfully (5 jobs).
+SnapshotAuditV2/6c47e6c849d6.lean: OK
+SnapshotAuditV2/7ea975ba85aa.lean: OK
+SnapshotAuditV2/c9f9a561b5af.lean: OK
+SnapshotAuditV2/cadd860ecc70.lean: OK
+=== SnapshotAuditV2/6c47e6c849d6.lean ===
+'Case_6c47e6c849d6.fails' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_6c47e6c849d6' does not depend on any axioms
+=== SnapshotAuditV2/7ea975ba85aa.lean ===
+'Case_7ea975ba85aa.holds' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_7ea975ba85aa' does not depend on any axioms
+=== SnapshotAuditV2/c9f9a561b5af.lean ===
+'Case_c9f9a561b5af.holds' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_c9f9a561b5af' does not depend on any axioms
+=== SnapshotAuditV2/cadd860ecc70.lean ===
+'Case_cadd860ecc70.fails' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_cadd860ecc70' does not depend on any axioms
+VERDICT PROOFS: 4/4 PASS
+AXIOM-FREE EQUALITIES: 4/4 PASS
+RLT-ATTEST-002 MATHEMATICAL REPLAY: PASS

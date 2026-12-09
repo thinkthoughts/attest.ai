@@ -1,0 +1,84 @@
+
+=== dec-2096893b7e7d45c6 ===
+{
+  "artifacts": {
+    "Sanctions.Rules.Sanctions.OwnedByListed@8b026a29ebff": "rule-library",
+    "Sanctions.Schema@2861f68d5f30": "schema-types",
+    "sanctions.owned-by-listed.rule@b27624f86e1c": "rule-source"
+  },
+  "decision_id": "dec-2096893b7e7d45c6",
+  "expected_snapshot": "6c47e6c849d6ee0f68b5449cbcf265178c699d4c97909398c23926c45d18bf76",
+  "expected_verdict": "not Blocked",
+  "file_matches": true,
+  "kernel_now": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "kernel_recorded": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "kernel_version_matches": true,
+  "passed": true,
+  "reason": null,
+  "snapshot_matches": true,
+  "verdict": "not Blocked"
+}
+
+=== dec-33da028a1fd2486f ===
+{
+  "artifacts": {
+    "Sanctions.Rules.Sanctions.OwnedByListed@8b026a29ebff": "rule-library",
+    "Sanctions.Schema@2861f68d5f30": "schema-types",
+    "sanctions.owned-by-listed.rule@b27624f86e1c": "rule-source"
+  },
+  "decision_id": "dec-33da028a1fd2486f",
+  "expected_snapshot": "7ea975ba85aa5bfddcf97d6ef4e1aee311314b2c45c039053188391c28e430a3",
+  "expected_verdict": "Blocked",
+  "file_matches": true,
+  "kernel_now": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "kernel_recorded": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "kernel_version_matches": true,
+  "passed": true,
+  "reason": null,
+  "snapshot_matches": true,
+  "verdict": "Blocked"
+}
+
+=== dec-4e504ad7e4db420e ===
+{
+  "artifacts": {
+    "Sanctions.Rules.Sanctions.OwnedByListed@8b026a29ebff": "rule-library",
+    "Sanctions.Schema@2861f68d5f30": "schema-types",
+    "sanctions.owned-by-listed.rule@b27624f86e1c": "rule-source"
+  },
+  "decision_id": "dec-4e504ad7e4db420e",
+  "expected_snapshot": "c9f9a561b5af94bba92ace55409d321c37435d16d8bcafbdff35e07c377c5ecd",
+  "expected_verdict": "Blocked",
+  "file_matches": true,
+  "kernel_now": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "kernel_recorded": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "kernel_version_matches": true,
+  "passed": true,
+  "reason": null,
+  "snapshot_matches": true,
+  "verdict": "Blocked"
+}
+
+=== dec-801e74e706e14808 ===
+{
+  "artifacts": {
+    "Sanctions.Rules.Sanctions.OwnedByListed@8b026a29ebff": "rule-library",
+    "Sanctions.Schema@2861f68d5f30": "schema-types",
+    "sanctions.owned-by-listed.rule@b27624f86e1c": "rule-source"
+  },
+  "decision_id": "dec-801e74e706e14808",
+  "expected_snapshot": "cadd860ecc7066d691ab21af7e27428596b385f94579ca6b59f4d68fcf706fca",
+  "expected_verdict": "not Blocked",
+  "file_matches": true,
+  "kernel_now": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "kernel_recorded": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "kernel_version_matches": true,
+  "passed": true,
+  "reason": null,
+  "snapshot_matches": true,
+  "verdict": "not Blocked"
+}
+SNAPSHOT_MATCHES: 4/4
+FILE_MATCHES: 4/4
+KERNEL_VERSION_MATCHES: 4/4
+HISTORICAL RECHECK EXPORT: PASS

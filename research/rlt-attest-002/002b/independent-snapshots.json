@@ -1,0 +1,231 @@
+[
+  {
+    "as_of": "2026-10-01T00:01:00",
+    "calculated_sha256": "7ea975ba85aa5bfddcf97d6ef4e1aee311314b2c45c039053188391c28e430a3",
+    "decision": "dec-33da028a1fd2486f",
+    "fact_ids": [
+      "eg-1",
+      "ls-1",
+      "ow-1",
+      "ow-2"
+    ],
+    "matches": true,
+    "scope": [
+      "HOLDCO",
+      "LISTED-X",
+      "V-ACME"
+    ],
+    "snapshot": {
+      "as_of": "2026-10-01T00:01:00",
+      "data": {
+        "engagements": [
+          {
+            "contract-ref": "C-100",
+            "fact-id": "eg-1",
+            "recorded-at": "2026-10-01T00:00:00",
+            "retracted-at": null,
+            "source": "procurement:2026-q4",
+            "vendor": "V-ACME"
+          }
+        ],
+        "listings": [
+          {
+            "fact-id": "ls-1",
+            "list-status": "active",
+            "party": "LISTED-X",
+            "recorded-at": "2026-10-01T00:00:00.000003",
+            "regime": "OFAC-SDN",
+            "retracted-at": null,
+            "source": "list:ofac"
+          }
+        ],
+        "ownerships": [
+          {
+            "fact-id": "ow-1",
+            "owned": "V-ACME",
+            "owner": "HOLDCO",
+            "recorded-at": "2026-10-01T00:00:00.000001",
+            "retracted-at": null,
+            "source": "registry:uk"
+          },
+          {
+            "fact-id": "ow-2",
+            "owned": "HOLDCO",
+            "owner": "LISTED-X",
+            "recorded-at": "2026-10-01T00:00:00.000002",
+            "retracted-at": null,
+            "source": "registry:cy"
+          }
+        ]
+      },
+      "subject": "V-ACME"
+    },
+    "stored_sha256": "7ea975ba85aa5bfddcf97d6ef4e1aee311314b2c45c039053188391c28e430a3",
+    "subject": "V-ACME",
+    "verdict": "Blocked"
+  },
+  {
+    "as_of": "2026-10-01T00:01:00",
+    "calculated_sha256": "cadd860ecc7066d691ab21af7e27428596b385f94579ca6b59f4d68fcf706fca",
+    "decision": "dec-801e74e706e14808",
+    "fact_ids": [
+      "eg-2",
+      "ls-2",
+      "ow-3"
+    ],
+    "matches": true,
+    "scope": [
+      "PARENT-Y",
+      "V-CLEAN"
+    ],
+    "snapshot": {
+      "as_of": "2026-10-01T00:01:00",
+      "data": {
+        "engagements": [
+          {
+            "contract-ref": "C-200",
+            "fact-id": "eg-2",
+            "recorded-at": "2026-10-01T00:00:00.000004",
+            "retracted-at": null,
+            "source": "procurement:2026-q4",
+            "vendor": "V-CLEAN"
+          }
+        ],
+        "listings": [
+          {
+            "fact-id": "ls-2",
+            "list-status": "delisted",
+            "party": "PARENT-Y",
+            "recorded-at": "2026-10-01T00:00:00.000006",
+            "regime": "EU",
+            "retracted-at": null,
+            "source": "list:eu"
+          }
+        ],
+        "ownerships": [
+          {
+            "fact-id": "ow-3",
+            "owned": "V-CLEAN",
+            "owner": "PARENT-Y",
+            "recorded-at": "2026-10-01T00:00:00.000005",
+            "retracted-at": null,
+            "source": "registry:de"
+          }
+        ]
+      },
+      "subject": "V-CLEAN"
+    },
+    "stored_sha256": "cadd860ecc7066d691ab21af7e27428596b385f94579ca6b59f4d68fcf706fca",
+    "subject": "V-CLEAN",
+    "verdict": "not Blocked"
+  },
+  {
+    "as_of": "2026-10-01T00:02:00",
+    "calculated_sha256": "6c47e6c849d6ee0f68b5449cbcf265178c699d4c97909398c23926c45d18bf76",
+    "decision": "dec-2096893b7e7d45c6",
+    "fact_ids": [
+      "eg-1",
+      "ow-1"
+    ],
+    "matches": true,
+    "scope": [
+      "HOLDCO",
+      "V-ACME"
+    ],
+    "snapshot": {
+      "as_of": "2026-10-01T00:02:00",
+      "data": {
+        "engagements": [
+          {
+            "contract-ref": "C-100",
+            "fact-id": "eg-1",
+            "recorded-at": "2026-10-01T00:00:00",
+            "retracted-at": null,
+            "source": "procurement:2026-q4",
+            "vendor": "V-ACME"
+          }
+        ],
+        "listings": [],
+        "ownerships": [
+          {
+            "fact-id": "ow-1",
+            "owned": "V-ACME",
+            "owner": "HOLDCO",
+            "recorded-at": "2026-10-01T00:00:00.000001",
+            "retracted-at": null,
+            "source": "registry:uk"
+          }
+        ]
+      },
+      "subject": "V-ACME"
+    },
+    "stored_sha256": "6c47e6c849d6ee0f68b5449cbcf265178c699d4c97909398c23926c45d18bf76",
+    "subject": "V-ACME",
+    "verdict": "not Blocked"
+  },
+  {
+    "as_of": "2026-10-01T00:03:00",
+    "calculated_sha256": "c9f9a561b5af94bba92ace55409d321c37435d16d8bcafbdff35e07c377c5ecd",
+    "decision": "dec-4e504ad7e4db420e",
+    "fact_ids": [
+      "eg-2",
+      "ls-2",
+      "ls-3",
+      "ow-3"
+    ],
+    "matches": true,
+    "scope": [
+      "PARENT-Y",
+      "V-CLEAN"
+    ],
+    "snapshot": {
+      "as_of": "2026-10-01T00:03:00",
+      "data": {
+        "engagements": [
+          {
+            "contract-ref": "C-200",
+            "fact-id": "eg-2",
+            "recorded-at": "2026-10-01T00:00:00.000004",
+            "retracted-at": null,
+            "source": "procurement:2026-q4",
+            "vendor": "V-CLEAN"
+          }
+        ],
+        "listings": [
+          {
+            "fact-id": "ls-2",
+            "list-status": "delisted",
+            "party": "PARENT-Y",
+            "recorded-at": "2026-10-01T00:00:00.000006",
+            "regime": "EU",
+            "retracted-at": null,
+            "source": "list:eu"
+          },
+          {
+            "fact-id": "ls-3",
+            "list-status": "active",
+            "party": "PARENT-Y",
+            "recorded-at": "2026-10-01T00:02:00.000001",
+            "regime": "UK-HMT",
+            "retracted-at": null,
+            "source": "list:uk"
+          }
+        ],
+        "ownerships": [
+          {
+            "fact-id": "ow-3",
+            "owned": "V-CLEAN",
+            "owner": "PARENT-Y",
+            "recorded-at": "2026-10-01T00:00:00.000005",
+            "retracted-at": null,
+            "source": "registry:de"
+          }
+        ]
+      },
+      "subject": "V-CLEAN"
+    },
+    "stored_sha256": "c9f9a561b5af94bba92ace55409d321c37435d16d8bcafbdff35e07c377c5ecd",
+    "subject": "V-CLEAN",
+    "verdict": "Blocked"
+  }
+]

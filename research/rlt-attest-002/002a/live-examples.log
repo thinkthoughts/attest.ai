@@ -1,0 +1,24 @@
+
+━━━ 1. scoping, end to end
+      ok   recheck dec-1712064d54b241c5: passed
+    
+    all expectations met
+    → pass
+
+━━━ 2. sanctions, end to end (run A)
+    
+    trace: /home/dan/rlt-attest-002/examples/sanctions/trace.json
+    all expectations held
+    → pass
+
+━━━ 3. sanctions, end to end (run B)
+    
+    trace: /home/dan/rlt-attest-002/examples/sanctions/trace.json
+    all expectations held
+    → pass
+
+━━━ 4. the sanctions trace is reproducible
+    the trace is byte-identical across two live runs
+    → pass
+
+all 4 stages passed

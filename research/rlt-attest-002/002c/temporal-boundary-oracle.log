@@ -1,0 +1,11 @@
+{"actual_standing": true, "as_of": "2026-10-01T00:01:00.000000999", "expected_standing": true, "fact": "ow-2", "matches": true}
+{"actual_standing": false, "as_of": "2026-10-01T00:01:00.000001000", "expected_standing": false, "fact": "ow-2", "matches": true}
+{"actual_standing": false, "as_of": "2026-10-01T00:01:00.000001001", "expected_standing": false, "fact": "ow-2", "matches": true}
+{"actual_standing": false, "as_of": "2026-10-01T00:02:00.000000999", "expected_standing": false, "fact": "ls-3", "matches": true}
+{"actual_standing": true, "as_of": "2026-10-01T00:02:00.000001000", "expected_standing": true, "fact": "ls-3", "matches": true}
+{"actual_standing": true, "as_of": "2026-10-01T00:02:00.000001001", "expected_standing": true, "fact": "ls-3", "matches": true}
+{"actual_standing": false, "as_of": "2026-09-30T23:59:59.999999999", "expected_standing": false, "fact": "eg-1", "matches": true}
+{"actual_standing": true, "as_of": "2026-10-01T00:00:00.000000000", "expected_standing": true, "fact": "eg-1", "matches": true}
+{"actual_standing": true, "as_of": "2026-10-01T00:00:00.000000001", "expected_standing": true, "fact": "eg-1", "matches": true}
+TEMPORAL BOUNDARY ORACLE: 9/9
+RLT-ATTEST-002C.1: PASS

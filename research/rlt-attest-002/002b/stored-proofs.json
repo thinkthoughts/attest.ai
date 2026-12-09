@@ -1,0 +1,38 @@
+[
+  {
+    "axioms": "propext",
+    "id": "prf-2f24f045731441bb",
+    "kernel": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "source": "import Sanctions.Rules.Sanctions.OwnedByListed\nopen Sanctions.Schema\nopen Sanctions.Rules.Sanctions.OwnedByListed\n\nnamespace Case_cadd860ecc70\ndef snap : Snapshot :=\n  { engagements := [\n    { vendor := \"V-CLEAN\", contractRef := \"C-200\", factId := \"eg-2\", recordedAt := \"2026-10-01T00:00:00.000004\", retractedAt := none, source := \"procurement:2026-q4\" }],\n    ownerships := [\n    { owned := \"V-CLEAN\", owner := \"PARENT-Y\", factId := \"ow-3\", recordedAt := \"2026-10-01T00:00:00.000005\", retractedAt := none, source := \"registry:de\" }],\n    listings := [\n    { party := \"PARENT-Y\", factId := \"ls-2\", listStatus := .delisted, recordedAt := \"2026-10-01T00:00:00.000006\", regime := \"EU\", retractedAt := none, source := \"list:eu\" }],\n    subject := \"V-CLEAN\" }\nexample : (Blocked snap) \u2194 (Sanctions.Rules.Sanctions.OwnedByListed.Blocked snap) := Iff.rfl\n\ntheorem fails : \u00ac (Blocked snap) :=\n  by decide\n\nend Case_cadd860ecc70\n#print axioms Case_cadd860ecc70.fails\n",
+    "statement": "\u00ac (Blocked snap)",
+    "term": "by decide",
+    "theorem": "fails"
+  },
+  {
+    "axioms": "propext",
+    "id": "prf-354c4fa92913434a",
+    "kernel": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "source": "import Sanctions.Rules.Sanctions.OwnedByListed\nopen Sanctions.Schema\nopen Sanctions.Rules.Sanctions.OwnedByListed\n\nnamespace Case_c9f9a561b5af\ndef snap : Snapshot :=\n  { engagements := [\n    { vendor := \"V-CLEAN\", contractRef := \"C-200\", factId := \"eg-2\", recordedAt := \"2026-10-01T00:00:00.000004\", retractedAt := none, source := \"procurement:2026-q4\" }],\n    ownerships := [\n    { owned := \"V-CLEAN\", owner := \"PARENT-Y\", factId := \"ow-3\", recordedAt := \"2026-10-01T00:00:00.000005\", retractedAt := none, source := \"registry:de\" }],\n    listings := [\n    { party := \"PARENT-Y\", factId := \"ls-2\", listStatus := .delisted, recordedAt := \"2026-10-01T00:00:00.000006\", regime := \"EU\", retractedAt := none, source := \"list:eu\" },\n    { party := \"PARENT-Y\", factId := \"ls-3\", listStatus := .active, recordedAt := \"2026-10-01T00:02:00.000001\", regime := \"UK-HMT\", retractedAt := none, source := \"list:uk\" }],\n    subject := \"V-CLEAN\" }\nexample : (Blocked snap) \u2194 (Sanctions.Rules.Sanctions.OwnedByListed.Blocked snap) := Iff.rfl\n\ntheorem holds : Blocked snap :=\n  \u27e8{ vendor := \"V-CLEAN\", contractRef := \"C-200\", factId := \"eg-2\", recordedAt := \"2026-10-01T00:00:00.000004\", retractedAt := none, source := \"procurement:2026-q4\" },\n   by decide,\n   by decide,\n   by decide,\n   { party := \"PARENT-Y\", factId := \"ls-3\", listStatus := .active, recordedAt := \"2026-10-01T00:02:00.000001\", regime := \"UK-HMT\", retractedAt := none, source := \"list:uk\" },\n   by decide,\n   by decide,\n   by decide,\n   by decide\u27e9\n\nend Case_c9f9a561b5af\n#print axioms Case_c9f9a561b5af.holds\n",
+    "statement": "Blocked snap",
+    "term": "\u27e8{ vendor := \"V-CLEAN\", contractRef := \"C-200\", factId := \"eg-2\", recordedAt := \"2026-10-01T00:00:00.000004\", retractedAt := none, source := \"procurement:2026-q4\" },\n   by decide,\n   by decide,\n   by decide,\n   { party := \"PARENT-Y\", factId := \"ls-3\", listStatus := .active, recordedAt := \"2026-10-01T00:02:00.000001\", regime := \"UK-HMT\", retractedAt := none, source := \"list:uk\" },\n   by decide,\n   by decide,\n   by decide,\n   by decide\u27e9",
+    "theorem": "holds"
+  },
+  {
+    "axioms": "propext",
+    "id": "prf-c749f9e2fc174eba",
+    "kernel": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "source": "import Sanctions.Rules.Sanctions.OwnedByListed\nopen Sanctions.Schema\nopen Sanctions.Rules.Sanctions.OwnedByListed\n\nnamespace Case_7ea975ba85aa\ndef snap : Snapshot :=\n  { engagements := [\n    { vendor := \"V-ACME\", contractRef := \"C-100\", factId := \"eg-1\", recordedAt := \"2026-10-01T00:00:00\", retractedAt := none, source := \"procurement:2026-q4\" }],\n    ownerships := [\n    { owned := \"V-ACME\", owner := \"HOLDCO\", factId := \"ow-1\", recordedAt := \"2026-10-01T00:00:00.000001\", retractedAt := none, source := \"registry:uk\" },\n    { owned := \"HOLDCO\", owner := \"LISTED-X\", factId := \"ow-2\", recordedAt := \"2026-10-01T00:00:00.000002\", retractedAt := none, source := \"registry:cy\" }],\n    listings := [\n    { party := \"LISTED-X\", factId := \"ls-1\", listStatus := .active, recordedAt := \"2026-10-01T00:00:00.000003\", regime := \"OFAC-SDN\", retractedAt := none, source := \"list:ofac\" }],\n    subject := \"V-ACME\" }\nexample : (Blocked snap) \u2194 (Sanctions.Rules.Sanctions.OwnedByListed.Blocked snap) := Iff.rfl\n\ntheorem holds : Blocked snap :=\n  \u27e8{ vendor := \"V-ACME\", contractRef := \"C-100\", factId := \"eg-1\", recordedAt := \"2026-10-01T00:00:00\", retractedAt := none, source := \"procurement:2026-q4\" },\n   by decide,\n   by decide,\n   by decide,\n   { party := \"LISTED-X\", factId := \"ls-1\", listStatus := .active, recordedAt := \"2026-10-01T00:00:00.000003\", regime := \"OFAC-SDN\", retractedAt := none, source := \"list:ofac\" },\n   by decide,\n   by decide,\n   by decide,\n   by decide\u27e9\n\nend Case_7ea975ba85aa\n#print axioms Case_7ea975ba85aa.holds\n",
+    "statement": "Blocked snap",
+    "term": "\u27e8{ vendor := \"V-ACME\", contractRef := \"C-100\", factId := \"eg-1\", recordedAt := \"2026-10-01T00:00:00\", retractedAt := none, source := \"procurement:2026-q4\" },\n   by decide,\n   by decide,\n   by decide,\n   { party := \"LISTED-X\", factId := \"ls-1\", listStatus := .active, recordedAt := \"2026-10-01T00:00:00.000003\", regime := \"OFAC-SDN\", retractedAt := none, source := \"list:ofac\" },\n   by decide,\n   by decide,\n   by decide,\n   by decide\u27e9",
+    "theorem": "holds"
+  },
+  {
+    "axioms": "propext",
+    "id": "prf-f027447417564788",
+    "kernel": "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "source": "import Sanctions.Rules.Sanctions.OwnedByListed\nopen Sanctions.Schema\nopen Sanctions.Rules.Sanctions.OwnedByListed\n\nnamespace Case_6c47e6c849d6\ndef snap : Snapshot :=\n  { engagements := [\n    { vendor := \"V-ACME\", contractRef := \"C-100\", factId := \"eg-1\", recordedAt := \"2026-10-01T00:00:00\", retractedAt := none, source := \"procurement:2026-q4\" }],\n    ownerships := [\n    { owned := \"V-ACME\", owner := \"HOLDCO\", factId := \"ow-1\", recordedAt := \"2026-10-01T00:00:00.000001\", retractedAt := none, source := \"registry:uk\" }],\n    listings := [\n    ],\n    subject := \"V-ACME\" }\nexample : (Blocked snap) \u2194 (Sanctions.Rules.Sanctions.OwnedByListed.Blocked snap) := Iff.rfl\n\ntheorem fails : \u00ac (Blocked snap) :=\n  by decide\n\nend Case_6c47e6c849d6\n#print axioms Case_6c47e6c849d6.fails\n",
+    "statement": "\u00ac (Blocked snap)",
+    "term": "by decide",
+    "theorem": "fails"
+  }
+]

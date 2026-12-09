@@ -1,0 +1,8 @@
+TIMESTAMP PRECISION GATE: PASS
+{"as_of": "2026-10-01T00:01:00", "calculated_sha256": "7ea975ba85aa5bfddcf97d6ef4e1aee311314b2c45c039053188391c28e430a3", "decision": "dec-33da028a1fd2486f", "fact_ids": ["eg-1", "ls-1", "ow-1", "ow-2"], "matches": true, "scope": ["HOLDCO", "LISTED-X", "V-ACME"], "stored_sha256": "7ea975ba85aa5bfddcf97d6ef4e1aee311314b2c45c039053188391c28e430a3", "subject": "V-ACME", "verdict": "Blocked"}
+{"as_of": "2026-10-01T00:01:00", "calculated_sha256": "cadd860ecc7066d691ab21af7e27428596b385f94579ca6b59f4d68fcf706fca", "decision": "dec-801e74e706e14808", "fact_ids": ["eg-2", "ls-2", "ow-3"], "matches": true, "scope": ["PARENT-Y", "V-CLEAN"], "stored_sha256": "cadd860ecc7066d691ab21af7e27428596b385f94579ca6b59f4d68fcf706fca", "subject": "V-CLEAN", "verdict": "not Blocked"}
+{"as_of": "2026-10-01T00:02:00", "calculated_sha256": "6c47e6c849d6ee0f68b5449cbcf265178c699d4c97909398c23926c45d18bf76", "decision": "dec-2096893b7e7d45c6", "fact_ids": ["eg-1", "ow-1"], "matches": true, "scope": ["HOLDCO", "V-ACME"], "stored_sha256": "6c47e6c849d6ee0f68b5449cbcf265178c699d4c97909398c23926c45d18bf76", "subject": "V-ACME", "verdict": "not Blocked"}
+{"as_of": "2026-10-01T00:03:00", "calculated_sha256": "c9f9a561b5af94bba92ace55409d321c37435d16d8bcafbdff35e07c377c5ecd", "decision": "dec-4e504ad7e4db420e", "fact_ids": ["eg-2", "ls-2", "ls-3", "ow-3"], "matches": true, "scope": ["PARENT-Y", "V-CLEAN"], "stored_sha256": "c9f9a561b5af94bba92ace55409d321c37435d16d8bcafbdff35e07c377c5ecd", "subject": "V-CLEAN", "verdict": "Blocked"}
+HISTORICAL FACT MEMBERSHIP: 4/4 PASS
+SNAPSHOT HASH CORRESPONDENCE: 4/4
+INDEPENDENT HISTORICAL RECONSTRUCTION: PASS

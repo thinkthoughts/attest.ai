@@ -1,0 +1,435 @@
+[
+  {
+    "key": "S1",
+    "title": "Blocked through a two-step ownership chain",
+    "domain": "sanctions",
+    "story": "V-ACME is owned by HOLDCO, which is owned by LISTED-X, which has an active OFAC listing.",
+    "steps": [
+      {
+        "from": "Caller",
+        "to": "runner",
+        "msg": "decide V-ACME as of 00:01:00",
+        "kind": "call"
+      },
+      {
+        "from": "runner",
+        "to": "compiler",
+        "msg": "recompile sanctions.owned-by-listed, compare Lean file + TypeQL fun + schema hash",
+        "kind": "call"
+      },
+      {
+        "from": "compiler",
+        "to": "runner",
+        "msg": "no drift",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "export snapshot as of 00:01:00 (one read tx)",
+        "kind": "call"
+      },
+      {
+        "from": "TypeDB",
+        "to": "runner",
+        "msg": "engagements 1, ownerships 2, listings 1 \u00b7 sha 7ea975ba85",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "call compiled witness function",
+        "kind": "call"
+      },
+      {
+        "from": "TypeDB",
+        "to": "runner",
+        "msg": "witness eg-1, ls-1",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "Lean",
+        "msg": "theorem Blocked snap := proof term built from witness",
+        "kind": "call"
+      },
+      {
+        "from": "Lean",
+        "to": "runner",
+        "msg": "ACCEPTED \u00b7 axioms [propext]",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "record decision-1: proof + reliance 4 + coverage 3 + governance (one tx)",
+        "kind": "call"
+      },
+      {
+        "kind": "note",
+        "msg": "verdict Blocked \u00b7 differential agree"
+      }
+    ],
+    "outcome": {
+      "text": "Blocked: relied on eg-1, ls-1, ow-1, ow-2 (both ownership hops)",
+      "verdict": "Blocked"
+    },
+    "result": {
+      "verdict": "Blocked",
+      "snapshot": "7ea975ba85aa5bfddcf97d6ef4e1aee311314b2c45c039053188391c28e430a3",
+      "witnesses": [
+        [
+          "eg-1",
+          "ls-1"
+        ]
+      ],
+      "relied_on": [
+        "eg-1",
+        "ls-1",
+        "ow-1",
+        "ow-2"
+      ],
+      "differential": "agree",
+      "scope": [
+        "HOLDCO",
+        "LISTED-X",
+        "V-ACME"
+      ],
+      "decision": "decision-1"
+    }
+  },
+  {
+    "key": "S2",
+    "title": "Owner was listed, but the listing is delisted",
+    "domain": "sanctions",
+    "story": "V-CLEAN is owned by PARENT-Y, whose EU listing is delisted.",
+    "steps": [
+      {
+        "from": "Caller",
+        "to": "runner",
+        "msg": "decide V-CLEAN as of 00:01:00",
+        "kind": "call"
+      },
+      {
+        "from": "runner",
+        "to": "compiler",
+        "msg": "recompile sanctions.owned-by-listed, compare Lean file + TypeQL fun + schema hash",
+        "kind": "call"
+      },
+      {
+        "from": "compiler",
+        "to": "runner",
+        "msg": "no drift",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "export snapshot as of 00:01:00 (one read tx)",
+        "kind": "call"
+      },
+      {
+        "from": "TypeDB",
+        "to": "runner",
+        "msg": "engagements 1, ownerships 1, listings 1 \u00b7 sha cadd860ecc",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "call compiled witness function",
+        "kind": "call"
+      },
+      {
+        "from": "TypeDB",
+        "to": "runner",
+        "msg": "nothing found (not trusted)",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "Lean",
+        "msg": "theorem \u00ac (Blocked snap) := by decide",
+        "kind": "call"
+      },
+      {
+        "from": "Lean",
+        "to": "runner",
+        "msg": "ACCEPTED \u00b7 axioms [propext]",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "record decision-2: proof + reliance 3 + coverage 2 + governance (one tx)",
+        "kind": "call"
+      },
+      {
+        "kind": "note",
+        "msg": "verdict not Blocked \u00b7 differential agree"
+      }
+    ],
+    "outcome": {
+      "text": "not Blocked: Lean proved no active listing is reachable",
+      "verdict": "not Blocked"
+    },
+    "result": {
+      "verdict": "not Blocked",
+      "snapshot": "cadd860ecc7066d691ab21af7e27428596b385f94579ca6b59f4d68fcf706fca",
+      "witnesses": [],
+      "relied_on": [
+        "eg-2",
+        "ls-2",
+        "ow-3"
+      ],
+      "differential": "agree",
+      "scope": [
+        "PARENT-Y",
+        "V-CLEAN"
+      ],
+      "decision": "decision-2"
+    }
+  },
+  {
+    "key": "S3",
+    "title": "Correction: an ownership record was wrong",
+    "domain": "sanctions",
+    "story": "The registry entry HOLDCO owned by LISTED-X (ow-2) is retracted.",
+    "steps": [
+      {
+        "from": "Caller",
+        "to": "Ingest",
+        "msg": "retract ow-2",
+        "kind": "call"
+      },
+      {
+        "from": "Ingest",
+        "to": "TypeDB",
+        "msg": "ow-2 has retracted-at 00:01:00.000 (ledger CAS)",
+        "kind": "call"
+      },
+      {
+        "from": "Ingest",
+        "to": "runner",
+        "msg": "affected_decisions(ow-2)",
+        "kind": "call"
+      },
+      {
+        "from": "TypeDB",
+        "to": "runner",
+        "msg": "decision-1 (was Blocked): relied on it",
+        "kind": "reply"
+      },
+      {
+        "from": "Caller",
+        "to": "runner",
+        "msg": "decide V-ACME as of 00:02:00",
+        "kind": "call"
+      },
+      {
+        "from": "runner",
+        "to": "compiler",
+        "msg": "recompile sanctions.owned-by-listed, compare Lean file + TypeQL fun + schema hash",
+        "kind": "call"
+      },
+      {
+        "from": "compiler",
+        "to": "runner",
+        "msg": "no drift",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "export snapshot as of 00:02:00 (one read tx)",
+        "kind": "call"
+      },
+      {
+        "from": "TypeDB",
+        "to": "runner",
+        "msg": "engagements 1, ownerships 1, listings 0 \u00b7 sha 6c47e6c849",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "call compiled witness function",
+        "kind": "call"
+      },
+      {
+        "from": "TypeDB",
+        "to": "runner",
+        "msg": "nothing found (not trusted)",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "Lean",
+        "msg": "theorem \u00ac (Blocked snap) := by decide",
+        "kind": "call"
+      },
+      {
+        "from": "Lean",
+        "to": "runner",
+        "msg": "ACCEPTED \u00b7 axioms [propext]",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "record decision-3: proof + reliance 2 + coverage 2 + governance (one tx)",
+        "kind": "call"
+      },
+      {
+        "kind": "note",
+        "msg": "verdict not Blocked \u00b7 differential agree"
+      }
+    ],
+    "outcome": {
+      "text": "impact found 1 decision(s); re-decided not Blocked",
+      "verdict": "not Blocked"
+    },
+    "result": {
+      "verdict": "not Blocked",
+      "snapshot": "6c47e6c849d6ee0f68b5449cbcf265178c699d4c97909398c23926c45d18bf76",
+      "witnesses": [],
+      "relied_on": [
+        "eg-1",
+        "ow-1"
+      ],
+      "differential": "agree",
+      "scope": [
+        "HOLDCO",
+        "V-ACME"
+      ],
+      "decision": "decision-3",
+      "affected": [
+        "decision-1"
+      ]
+    }
+  },
+  {
+    "key": "S4",
+    "title": "Addition: the owner is newly listed",
+    "domain": "sanctions",
+    "story": "PARENT-Y gets a new, active UK listing after S2 was decided.",
+    "steps": [
+      {
+        "from": "Caller",
+        "to": "Ingest",
+        "msg": "list ls-3: PARENT-Y UK-HMT active",
+        "kind": "call"
+      },
+      {
+        "from": "Ingest",
+        "to": "TypeDB",
+        "msg": "insert ls-3 with recorded-at (ledger CAS)",
+        "kind": "call"
+      },
+      {
+        "from": "Ingest",
+        "to": "runner",
+        "msg": "affected_decisions(ls-3)",
+        "kind": "call"
+      },
+      {
+        "from": "TypeDB",
+        "to": "runner",
+        "msg": "decision-2 (was not Blocked): in scope when the fact was added",
+        "kind": "reply"
+      },
+      {
+        "from": "Caller",
+        "to": "runner",
+        "msg": "decide V-CLEAN as of 00:03:00",
+        "kind": "call"
+      },
+      {
+        "from": "runner",
+        "to": "compiler",
+        "msg": "recompile sanctions.owned-by-listed, compare Lean file + TypeQL fun + schema hash",
+        "kind": "call"
+      },
+      {
+        "from": "compiler",
+        "to": "runner",
+        "msg": "no drift",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "export snapshot as of 00:03:00 (one read tx)",
+        "kind": "call"
+      },
+      {
+        "from": "TypeDB",
+        "to": "runner",
+        "msg": "engagements 1, ownerships 1, listings 2 \u00b7 sha c9f9a561b5",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "call compiled witness function",
+        "kind": "call"
+      },
+      {
+        "from": "TypeDB",
+        "to": "runner",
+        "msg": "witness eg-2, ls-3",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "Lean",
+        "msg": "theorem Blocked snap := proof term built from witness",
+        "kind": "call"
+      },
+      {
+        "from": "Lean",
+        "to": "runner",
+        "msg": "ACCEPTED \u00b7 axioms [propext]",
+        "kind": "reply"
+      },
+      {
+        "from": "runner",
+        "to": "TypeDB",
+        "msg": "record decision-4: proof + reliance 3 + coverage 2 + governance (one tx)",
+        "kind": "call"
+      },
+      {
+        "kind": "note",
+        "msg": "verdict Blocked \u00b7 differential agree"
+      }
+    ],
+    "outcome": {
+      "text": "coverage found 1 earlier decision(s); re-decided Blocked",
+      "verdict": "Blocked"
+    },
+    "result": {
+      "verdict": "Blocked",
+      "snapshot": "c9f9a561b5af94bba92ace55409d321c37435d16d8bcafbdff35e07c377c5ecd",
+      "witnesses": [
+        [
+          "eg-2",
+          "ls-3"
+        ]
+      ],
+      "relied_on": [
+        "eg-2",
+        "ls-3",
+        "ow-3"
+      ],
+      "differential": "agree",
+      "scope": [
+        "PARENT-Y",
+        "V-CLEAN"
+      ],
+      "decision": "decision-4",
+      "affected": [
+        "decision-2"
+      ]
+    }
+  }
+]

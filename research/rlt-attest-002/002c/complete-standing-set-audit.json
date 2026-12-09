@@ -1,0 +1,181 @@
+[
+  {
+    "actual": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ow-1",
+      "ow-2",
+      "ow-3"
+    ],
+    "as_of": "2026-10-01T00:01:00.000000999",
+    "boundary_fact": "ow-2",
+    "expected": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ow-1",
+      "ow-2",
+      "ow-3"
+    ],
+    "matches": true,
+    "missing": [],
+    "unexpected": []
+  },
+  {
+    "actual": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ow-1",
+      "ow-3"
+    ],
+    "as_of": "2026-10-01T00:01:00.000001000",
+    "boundary_fact": "ow-2",
+    "expected": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ow-1",
+      "ow-3"
+    ],
+    "matches": true,
+    "missing": [],
+    "unexpected": []
+  },
+  {
+    "actual": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ow-1",
+      "ow-3"
+    ],
+    "as_of": "2026-10-01T00:01:00.000001001",
+    "boundary_fact": "ow-2",
+    "expected": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ow-1",
+      "ow-3"
+    ],
+    "matches": true,
+    "missing": [],
+    "unexpected": []
+  },
+  {
+    "actual": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ow-1",
+      "ow-3"
+    ],
+    "as_of": "2026-10-01T00:02:00.000000999",
+    "boundary_fact": "ls-3",
+    "expected": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ow-1",
+      "ow-3"
+    ],
+    "matches": true,
+    "missing": [],
+    "unexpected": []
+  },
+  {
+    "actual": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ls-3",
+      "ow-1",
+      "ow-3"
+    ],
+    "as_of": "2026-10-01T00:02:00.000001000",
+    "boundary_fact": "ls-3",
+    "expected": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ls-3",
+      "ow-1",
+      "ow-3"
+    ],
+    "matches": true,
+    "missing": [],
+    "unexpected": []
+  },
+  {
+    "actual": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ls-3",
+      "ow-1",
+      "ow-3"
+    ],
+    "as_of": "2026-10-01T00:02:00.000001001",
+    "boundary_fact": "ls-3",
+    "expected": [
+      "eg-1",
+      "eg-2",
+      "ls-1",
+      "ls-2",
+      "ls-3",
+      "ow-1",
+      "ow-3"
+    ],
+    "matches": true,
+    "missing": [],
+    "unexpected": []
+  },
+  {
+    "actual": [],
+    "as_of": "2026-09-30T23:59:59.999999999",
+    "boundary_fact": "eg-1",
+    "expected": [],
+    "matches": true,
+    "missing": [],
+    "unexpected": []
+  },
+  {
+    "actual": [
+      "eg-1"
+    ],
+    "as_of": "2026-10-01T00:00:00.000000000",
+    "boundary_fact": "eg-1",
+    "expected": [
+      "eg-1"
+    ],
+    "matches": true,
+    "missing": [],
+    "unexpected": []
+  },
+  {
+    "actual": [
+      "eg-1"
+    ],
+    "as_of": "2026-10-01T00:00:00.000000001",
+    "boundary_fact": "eg-1",
+    "expected": [
+      "eg-1"
+    ],
+    "matches": true,
+    "missing": [],
+    "unexpected": []
+  }
+]

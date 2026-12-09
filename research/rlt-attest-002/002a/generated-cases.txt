@@ -1,0 +1,12 @@
+examples/sanctions/lean/Cases/Case_6c47e6c849d6_fails.lean
+examples/sanctions/lean/Cases/Case_7ea975ba85aa_holds.lean
+examples/sanctions/lean/Cases/Case_c9f9a561b5af_holds.lean
+examples/sanctions/lean/Cases/Case_cadd860ecc70_fails.lean
+examples/scoping/lean/Cases/Case_007d0866e92a_holds.lean
+examples/scoping/lean/Cases/Case_39f636bd4542_fails.lean
+examples/scoping/lean/Cases/Case_49e08a093d2c_holds.lean
+examples/scoping/lean/Cases/Case_5a8d0890497f_fails.lean
+examples/scoping/lean/Cases/Case_665218c560af_fails.lean
+examples/scoping/lean/Cases/Case_a91de5a45718_fails.lean
+examples/scoping/lean/Cases/Case_cc153dd8fa26_holds.lean
+examples/scoping/lean/Cases/Case_ee56cc395e42_holds.lean

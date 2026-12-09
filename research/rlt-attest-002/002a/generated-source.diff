@@ -1,0 +1,72 @@
+diff --git a/examples/sanctions/lean/Sanctions/Rules/Sanctions/OwnedByListed.lean b/examples/sanctions/lean/Sanctions/Rules/Sanctions/OwnedByListed.lean
+index 7f0d124..f60e9e9 100644
+--- a/examples/sanctions/lean/Sanctions/Rules/Sanctions/OwnedByListed.lean
++++ b/examples/sanctions/lean/Sanctions/Rules/Sanctions/OwnedByListed.lean
+@@ -56,9 +56,10 @@ def Blocked (s : Snapshot) : Prop :=
+ -- instance-search size, and the search gave up on the largest
+ -- rule. These three options raise limits; none of them affects
+ -- what the kernel accepts, and `attest/rulec.py` emits no others
+--- (tests/test_core.py checks that). A rule module is compared
+--- byte-for-byte with a fresh compile before every decision, so it
+--- cannot acquire an option the compiler did not write.
++-- (the core's own test suite checks that). A rule module is
++-- compared byte-for-byte with a fresh compile before every
++-- decision, so it cannot acquire an option the compiler did
++-- not write.
+ set_option synthInstance.maxSize 2000 in
+ instance (s : Snapshot) : Decidable (Blocked s) := by
+   unfold Blocked; infer_instance
+diff --git a/examples/scoping/lean/Scoping/Rules/Scoping/AnyGoal.lean b/examples/scoping/lean/Scoping/Rules/Scoping/AnyGoal.lean
+index 2be9059..e93c910 100644
+--- a/examples/scoping/lean/Scoping/Rules/Scoping/AnyGoal.lean
++++ b/examples/scoping/lean/Scoping/Rules/Scoping/AnyGoal.lean
+@@ -27,9 +27,10 @@ def AnyGoal (s : Snapshot) : Prop :=
+ -- instance-search size, and the search gave up on the largest
+ -- rule. These three options raise limits; none of them affects
+ -- what the kernel accepts, and `attest/rulec.py` emits no others
+--- (tests/test_core.py checks that). A rule module is compared
+--- byte-for-byte with a fresh compile before every decision, so it
+--- cannot acquire an option the compiler did not write.
++-- (the core's own test suite checks that). A rule module is
++-- compared byte-for-byte with a fresh compile before every
++-- decision, so it cannot acquire an option the compiler did
++-- not write.
+ set_option synthInstance.maxSize 2000 in
+ instance (s : Snapshot) : Decidable (AnyGoal s) := by
+   unfold AnyGoal; infer_instance
+diff --git a/examples/scoping/lean/Scoping/Rules/Scoping/EdgeOpen.lean b/examples/scoping/lean/Scoping/Rules/Scoping/EdgeOpen.lean
+index be6c09c..2131a4c 100644
+--- a/examples/scoping/lean/Scoping/Rules/Scoping/EdgeOpen.lean
++++ b/examples/scoping/lean/Scoping/Rules/Scoping/EdgeOpen.lean
+@@ -42,9 +42,10 @@ def EdgeOpen (s : Snapshot) : Prop :=
+ -- instance-search size, and the search gave up on the largest
+ -- rule. These three options raise limits; none of them affects
+ -- what the kernel accepts, and `attest/rulec.py` emits no others
+--- (tests/test_core.py checks that). A rule module is compared
+--- byte-for-byte with a fresh compile before every decision, so it
+--- cannot acquire an option the compiler did not write.
++-- (the core's own test suite checks that). A rule module is
++-- compared byte-for-byte with a fresh compile before every
++-- decision, so it cannot acquire an option the compiler did
++-- not write.
+ set_option synthInstance.maxSize 2000 in
+ instance (s : Snapshot) : Decidable (EdgeOpen s) := by
+   unfold EdgeOpen; infer_instance
+diff --git a/examples/scoping/lean/Scoping/Rules/Scoping/Reaches.lean b/examples/scoping/lean/Scoping/Rules/Scoping/Reaches.lean
+index 79d1503..82c80e8 100644
+--- a/examples/scoping/lean/Scoping/Rules/Scoping/Reaches.lean
++++ b/examples/scoping/lean/Scoping/Rules/Scoping/Reaches.lean
+@@ -47,9 +47,10 @@ def Reaches (s : Snapshot) : Prop :=
+ -- instance-search size, and the search gave up on the largest
+ -- rule. These three options raise limits; none of them affects
+ -- what the kernel accepts, and `attest/rulec.py` emits no others
+--- (tests/test_core.py checks that). A rule module is compared
+--- byte-for-byte with a fresh compile before every decision, so it
+--- cannot acquire an option the compiler did not write.
++-- (the core's own test suite checks that). A rule module is
++-- compared byte-for-byte with a fresh compile before every
++-- decision, so it cannot acquire an option the compiler did
++-- not write.
+ set_option synthInstance.maxSize 2000 in
+ instance (s : Snapshot) : Decidable (Reaches s) := by
+   unfold Reaches; infer_instance

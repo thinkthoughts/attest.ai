@@ -1,0 +1,50 @@
+[
+  {
+    "artifact": "Sanctions.Rules.Sanctions.OwnedByListed@8b026a29ebff",
+    "decision": "dec-2096893b7e7d45c6"
+  },
+  {
+    "artifact": "Sanctions.Rules.Sanctions.OwnedByListed@8b026a29ebff",
+    "decision": "dec-33da028a1fd2486f"
+  },
+  {
+    "artifact": "Sanctions.Rules.Sanctions.OwnedByListed@8b026a29ebff",
+    "decision": "dec-4e504ad7e4db420e"
+  },
+  {
+    "artifact": "Sanctions.Rules.Sanctions.OwnedByListed@8b026a29ebff",
+    "decision": "dec-801e74e706e14808"
+  },
+  {
+    "artifact": "Sanctions.Schema@2861f68d5f30",
+    "decision": "dec-2096893b7e7d45c6"
+  },
+  {
+    "artifact": "Sanctions.Schema@2861f68d5f30",
+    "decision": "dec-33da028a1fd2486f"
+  },
+  {
+    "artifact": "Sanctions.Schema@2861f68d5f30",
+    "decision": "dec-4e504ad7e4db420e"
+  },
+  {
+    "artifact": "Sanctions.Schema@2861f68d5f30",
+    "decision": "dec-801e74e706e14808"
+  },
+  {
+    "artifact": "sanctions.owned-by-listed.rule@b27624f86e1c",
+    "decision": "dec-2096893b7e7d45c6"
+  },
+  {
+    "artifact": "sanctions.owned-by-listed.rule@b27624f86e1c",
+    "decision": "dec-33da028a1fd2486f"
+  },
+  {
+    "artifact": "sanctions.owned-by-listed.rule@b27624f86e1c",
+    "decision": "dec-4e504ad7e4db420e"
+  },
+  {
+    "artifact": "sanctions.owned-by-listed.rule@b27624f86e1c",
+    "decision": "dec-801e74e706e14808"
+  }
+]

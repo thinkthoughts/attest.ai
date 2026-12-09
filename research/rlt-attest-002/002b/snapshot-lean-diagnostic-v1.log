@@ -1,0 +1,45 @@
+=== COMPLETE GENERATED LEAN SOURCE ===
+     1	import Sanctions.Rules.Sanctions.OwnedByListed
+     2	open Sanctions.Schema
+     3	open Sanctions.Rules.Sanctions.OwnedByListed
+     4	
+     5	namespace Case_6c47e6c849d6
+     6	def snap : Snapshot :=
+     7	  { engagements := [
+     8	    { vendor := "V-ACME", contractRef := "C-100", factId := "eg-1", recordedAt := "2026-10-01T00:00:00", retractedAt := none, source := "procurement:2026-q4" }],
+     9	    ownerships := [
+    10	    { owned := "V-ACME", owner := "HOLDCO", factId := "ow-1", recordedAt := "2026-10-01T00:00:00.000001", retractedAt := none, source := "registry:uk" }],
+    11	    listings := [
+    12	    ],
+    13	    subject := "V-ACME" }
+    14	example : (Blocked snap) ↔ (Sanctions.Rules.Sanctions.OwnedByListed.Blocked snap) := Iff.rfl
+    15	
+    16	theorem fails : ¬ (Blocked snap) :=
+    17	  by decide
+    18	
+    19	end Case_6c47e6c849d6
+    20	#print axioms Case_6c47e6c849d6.fails
+    21	
+    22	
+    23	namespace RLTIndependent
+    24	def expected_6c47e6c849d6 : Snapshot :=
+    25	  { engagements := [
+    26	    { vendor := "V-ACME", contractRef := "C-100", factId := "eg-1", recordedAt := "2026-10-01T00:00:00", retractedAt := none, source := "procurement:2026-q4" }],
+    27	  ownerships := [
+    28	    { owned := "V-ACME", owner := "HOLDCO", factId := "ow-1", recordedAt := "2026-10-01T00:00:00.000001", retractedAt := none, source := "registry:uk" }],
+    29	  listings := [
+    30	    ],
+    31	  subject := "V-ACME" }
+    32	
+    33	theorem snapshot_correspondence_6c47e6c849d6 :
+    34	  Case_6c47e6c849d6.snap = expected_6c47e6c849d6 := by rfl
+    35	
+    36	#print axioms snapshot_correspondence_6c47e6c849d6
+    37	end RLTIndependent
+=== EXACT FAILING LINE ===
+'    { vendor := "V-ACME", contractRef := "C-100", factId := "eg-1", recordedAt := "2026-10-01T00:00:00", retractedAt := none, source := "procurement:2026-q4" }],'
+    { vendor := "V-ACME", contractRef := "C-100", factId := "eg-1", recordedAt := "2026-10-01T00:00:00", retractedAt := none, source := "procurement:2026-q4" }],
+                                                                                                                                                                ^
+Column 161: ','
+=== LEAN VERSION ===
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)

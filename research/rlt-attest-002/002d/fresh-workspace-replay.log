@@ -1,0 +1,25 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+info: sanctions: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/5] Built Sanctions.Schema (1.3s)
+✔ [3/5] Built Sanctions.Rules.Sanctions.OwnedByListed (433ms)
+✔ [4/5] Built Sanctions (363ms)
+Build completed successfully (5 jobs).
+ARCHIVED LIBRARY BUILD: PASS
+SnapshotAuditV2/6c47e6c849d6.lean: OK
+SnapshotAuditV2/7ea975ba85aa.lean: OK
+SnapshotAuditV2/c9f9a561b5af.lean: OK
+SnapshotAuditV2/cadd860ecc70.lean: OK
+=== SnapshotAuditV2/6c47e6c849d6.lean ===
+'Case_6c47e6c849d6.fails' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_6c47e6c849d6' does not depend on any axioms
+=== SnapshotAuditV2/7ea975ba85aa.lean ===
+'Case_7ea975ba85aa.holds' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_7ea975ba85aa' does not depend on any axioms
+=== SnapshotAuditV2/c9f9a561b5af.lean ===
+'Case_c9f9a561b5af.holds' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_c9f9a561b5af' does not depend on any axioms
+=== SnapshotAuditV2/cadd860ecc70.lean ===
+'Case_cadd860ecc70.fails' depends on axioms: [propext]
+'RLTIndependent.snapshot_correspondence_cadd860ecc70' does not depend on any axioms
+FRESH WORKSPACE KERNEL REPLAY: 4/4 PASS

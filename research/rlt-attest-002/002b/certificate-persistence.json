@@ -1,0 +1,258 @@
+{
+  "certificate_hashes": [
+    {
+      "digest": "15f72dccab285f0d91d335a3ccad97c1bd4e5306cd332f22729a355aeee3f8cd",
+      "id": "dec-4e504ad7e4db420e",
+      "snapshot": "c9f9a561b5af94bba92ace55409d321c37435d16d8bcafbdff35e07c377c5ecd"
+    },
+    {
+      "digest": "3737368e7fcecd77ac1648cc9427401f7dad08b1fd03f2a1f93f113667efd3dc",
+      "id": "dec-2096893b7e7d45c6",
+      "snapshot": "6c47e6c849d6ee0f68b5449cbcf265178c699d4c97909398c23926c45d18bf76"
+    },
+    {
+      "digest": "9f57fe4b40f9d9961cad79553faf1440bc93a78f01828305d07164772e522ed7",
+      "id": "dec-801e74e706e14808",
+      "snapshot": "cadd860ecc7066d691ab21af7e27428596b385f94579ca6b59f4d68fcf706fca"
+    },
+    {
+      "digest": "f34bda8f3f732638d39d7d5ceb62c4f126770ffe668facc728ffcdca0574f018",
+      "id": "dec-33da028a1fd2486f",
+      "snapshot": "7ea975ba85aa5bfddcf97d6ef4e1aee311314b2c45c039053188391c28e430a3"
+    }
+  ],
+  "coverage": [
+    {
+      "id": "dec-2096893b7e7d45c6",
+      "subject": "HOLDCO"
+    },
+    {
+      "id": "dec-2096893b7e7d45c6",
+      "subject": "V-ACME"
+    },
+    {
+      "id": "dec-33da028a1fd2486f",
+      "subject": "HOLDCO"
+    },
+    {
+      "id": "dec-33da028a1fd2486f",
+      "subject": "LISTED-X"
+    },
+    {
+      "id": "dec-33da028a1fd2486f",
+      "subject": "V-ACME"
+    },
+    {
+      "id": "dec-4e504ad7e4db420e",
+      "subject": "PARENT-Y"
+    },
+    {
+      "id": "dec-4e504ad7e4db420e",
+      "subject": "V-CLEAN"
+    },
+    {
+      "id": "dec-801e74e706e14808",
+      "subject": "PARENT-Y"
+    },
+    {
+      "id": "dec-801e74e706e14808",
+      "subject": "V-CLEAN"
+    }
+  ],
+  "decision_attributes": [
+    {
+      "a": "15f72dccab285f0d91d335a3ccad97c1bd4e5306cd332f22729a355aeee3f8cd",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "a": "2026-10-01T00:01:00.000000000",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "a": "2026-10-01T00:01:00.000000000",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "a": "2026-10-01T00:01:00.000000000",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "a": "2026-10-01T00:01:00.000000000",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "a": "2026-10-01T00:02:00.000000000",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "a": "2026-10-01T00:02:00.000000000",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "a": "2026-10-01T00:03:00.000000000",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "a": "2026-10-01T00:03:00.000000000",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "a": "3737368e7fcecd77ac1648cc9427401f7dad08b1fd03f2a1f93f113667efd3dc",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "a": "6553babb44b4bf9fa29c19728b0c31c36c9ee82e4c04acd2e3042fccdd25ee45",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "a": "6553babb44b4bf9fa29c19728b0c31c36c9ee82e4c04acd2e3042fccdd25ee45",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "a": "6553babb44b4bf9fa29c19728b0c31c36c9ee82e4c04acd2e3042fccdd25ee45",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "a": "6553babb44b4bf9fa29c19728b0c31c36c9ee82e4c04acd2e3042fccdd25ee45",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "a": "6c47e6c849d6ee0f68b5449cbcf265178c699d4c97909398c23926c45d18bf76",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "a": "7ea975ba85aa5bfddcf97d6ef4e1aee311314b2c45c039053188391c28e430a3",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "a": "9f57fe4b40f9d9961cad79553faf1440bc93a78f01828305d07164772e522ed7",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "a": "Blocked",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "a": "Blocked",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "a": "c9f9a561b5af94bba92ace55409d321c37435d16d8bcafbdff35e07c377c5ecd",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "a": "cadd860ecc7066d691ab21af7e27428596b385f94579ca6b59f4d68fcf706fca",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "a": "dec-2096893b7e7d45c6",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "a": "dec-33da028a1fd2486f",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "a": "dec-4e504ad7e4db420e",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "a": "dec-801e74e706e14808",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "a": "f34bda8f3f732638d39d7d5ceb62c4f126770ffe668facc728ffcdca0574f018",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "a": "negation",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "a": "negation",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "a": "not Blocked",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "a": "not Blocked",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "a": "sanctions.owned-by-listed v0.1",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "a": "sanctions.owned-by-listed v0.1",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "a": "sanctions.owned-by-listed v0.1",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "a": "sanctions.owned-by-listed v0.1",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "a": "witness",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "a": "witness",
+      "id": "dec-4e504ad7e4db420e"
+    }
+  ],
+  "reliance": [
+    {
+      "fact": "eg-1",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "fact": "eg-1",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "fact": "eg-2",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "fact": "eg-2",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "fact": "ls-1",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "fact": "ls-2",
+      "id": "dec-801e74e706e14808"
+    },
+    {
+      "fact": "ls-3",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "fact": "ow-1",
+      "id": "dec-2096893b7e7d45c6"
+    },
+    {
+      "fact": "ow-1",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "fact": "ow-2",
+      "id": "dec-33da028a1fd2486f"
+    },
+    {
+      "fact": "ow-3",
+      "id": "dec-4e504ad7e4db420e"
+    },
+    {
+      "fact": "ow-3",
+      "id": "dec-801e74e706e14808"
+    }
+  ]
+}

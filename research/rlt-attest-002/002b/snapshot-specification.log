@@ -1,0 +1,499 @@
+=== SANCTIONS DOMAIN INVENTORY ===
+examples/sanctions/domain.py
+examples/sanctions/lean/Sanctions.lean
+examples/sanctions/lean/Sanctions/Rules/Sanctions/OwnedByListed.lean
+examples/sanctions/lean/Sanctions/Schema.lean
+examples/sanctions/lean/lake-manifest.json
+examples/sanctions/lean/lakefile.lean
+examples/sanctions/lean/lean-toolchain
+examples/sanctions/run.py
+examples/sanctions/sanctions.rule
+examples/sanctions/schema.tql
+=== DOMAIN EXPORT IMPLEMENTATION ===
+4a48dbb49ab49b74868b95731b09af66b425b09e:examples/sanctions/domain.py:13:from attest.runner import make_snapshot  # noqa: E402
+4a48dbb49ab49b74868b95731b09af66b425b09e:examples/sanctions/domain.py:23:    subject_type, subject_key = "party", "lei"
+4a48dbb49ab49b74868b95731b09af66b425b09e:examples/sanctions/domain.py:77:        return make_snapshot(lei, t, data, fact_ids=ids, scope=scope)
+4a48dbb49ab49b74868b95731b09af66b425b09e:examples/sanctions/run.py:152:        did = runner.record(store, cert, domain.subject_type,
+4a48dbb49ab49b74868b95731b09af66b425b09e:examples/sanctions/run.py:153:                            domain.subject_key, CLOCK())
+=== CANONICAL HASH SPECIFICATION ===
+def verdicts(rule) -> tuple[str, str]:
+    """What to call the two outcomes.
+
+    Named after the rule's own conclusion — `C` and `not C` — rather than a
+    word the domain uses for the opposite case. The core cannot know what a
+    given conclusion's opposite is called, and inventing the word would put
+    a claim in the certificate that nothing proved.
+    """
+    return rule["conclusion"], f"not {rule['conclusion']}"
+
+
+#: one sha-256 helper, defined in `typebridge`; there were three
+sha256 = typebridge.sha
+
+
+def hash_json(value: Any) -> str:
+    return sha256(json.dumps(value, sort_keys=True, default=str))
+
+
+#: one escaper for TypeQL string literals, defined in `typebridge`
+tql_str = typebridge.tql_str
+
+
+def lean_snapshot(snapshot: Snapshot, model, rule) -> str:
+    """The snapshot as a Lean value of the GENERATED types.
+
+    Generic: the element type of each collection comes from the rule, and the
+    literal from the schema model, so provenance travels with every row and
+    no domain writes a rendering.
+    """
+    missing = [c["name"] for c in rule["collections"]
+               if c["name"] not in snapshot.data]
+    if missing:
+        # `.get(name, [])` would hand the kernel an empty list, and an empty
+        # collection is not a neutral value: it refutes every `some` over it
+        # and satisfies every `none of`. The rule would be decided — in the
+        # reassuring direction — on data the export never looked for. This
+        # bites when a rule family shares one export and a later rule
+        # declares a collection the export was written before.
+        raise VerificationError(
+            f"the snapshot has no {', '.join(missing)}, which rule "
+            f"{rule['id']} looks at: the export and the rule disagree about "
+            f"what one case consists of")
+    fields = []
+    for collection in rule["collections"]:
+        rows = snapshot.data.get(collection["name"], [])
+        items = ",\n    ".join(
+            typebridge.lean_literal(model, collection["type"], row)
+            for row in rows)
+        fields.append(f"{collection['name']} := [\n    {items}]")
+    if rulec.scoped(rule):
+        fields.append(f"subject := {typebridge.lean_str(snapshot.subject)}")
+    given = dict(snapshot.params)
+    for p in rule.get("params", []):
+        if p["name"] not in given:
+            raise VerificationError(
+                f"rule {rule['id']} takes parameter {p['name']!r} and the "
+                f"snapshot does not carry it")
+        fields.append(f"{typebridge.camel(p['name'])} := "
+                      f"{typebridge.lean_str(given[p['name']])}")
+    if rulec.uses_as_of(rule):
+        fields.append(f"asOfDay := {as_of_day(snapshot.as_of)}")
+    return "def snap : Snapshot :=\n  { " + ",\n    ".join(fields) + " }\n"
+
+
+@dataclass(frozen=True)
+def _row_key(row):
+    """A total order on snapshot rows, independent of how the store
+    returned them. Facts have a unique `fact-id`, so that alone orders
+    them; anything without one falls back to its canonical JSON."""
+    if isinstance(row, dict) and row.get("fact-id") is not None:
+        return (0, str(row["fact-id"]), "")
+    return (1, "", json.dumps(row, sort_keys=True, default=str))
+
+
+def make_snapshot(subject: str, as_of: str, data: dict[str, Any],
+                  fact_ids=(), scope=(), assumptions=(),
+                  params=None) -> Snapshot:
+    """Build a snapshot with its canonical hash.
+
+    Domains call this rather than hashing themselves, so two domains cannot
+    disagree about what a snapshot hash is.
+
+    A fact-id appearing twice is refused. The store guarantees uniqueness
+    (`fact-id @key`) but the Lean types cannot — nothing stops a
+    `List Observation` holding one id twice — and the exclusivity proofs for
+    a rule family rest on fact-ids identifying a record. Supply a snapshot
+    that breaks it and two branches of a binary gate both hold, each with a
+    valid kernel proof. So the invariant is enforced where the snapshot is
+    built, which is the one place that can see every row at once.
+    """
+    seen: dict[str, str] = {}
+    for name, rows in data.items():
+        if not isinstance(rows, list):
+            continue                       # not a collection of rows
+        for row in rows:
+            if not isinstance(row, dict):
+                continue
+            fid = row.get("fact-id")
+            if fid is None:
+                continue
+            if fid in seen:
+                raise VerificationError(
+                    f"fact-id {fid!r} appears twice in this snapshot "
+                    f"({seen[fid]} and {name}): the proofs that two branches "
+                    f"cannot both hold assume a fact-id identifies one record")
+            seen[fid] = name
+    # Canonical row order. `hash_json` sorts KEYS but not lists, and
+    # `store.rows` makes no ordering promise, so the same facts in two
+    # orders hashed to two different snapshots — and a stored decision
+    # could then fail to reproduce its own `snapshot-hash`. Every domain
+    # happens to sort its rows today; relying on each one remembering is
+    # how this comes back. `relied_facts` walks these lists too, so its
+    # answer — which becomes the certificate's `relied_on` and the stored
+    # `reliance` edges — moved with the order as well.
+    #
+    # This is the same defect as witnesses hashing in search order, which
+    # `Certificate.__post_init__` fixes; that fix was applied to witnesses
+    # alone.
+    data = {name: (sorted(rows, key=_row_key) if isinstance(rows, list)
+                   else rows)
+            for name, rows in data.items()}
+    body = {"subject": subject, "as_of": as_of, "data": data}
+    pairs = tuple(sorted((str(k), str(v)) for k, v in (params or {}).items()))
+    if pairs:
+        # only when present, so every snapshot taken before parameters
+        # existed keeps the hash it was recorded with
+        body["params"] = dict(pairs)
+    return Snapshot(subject=subject, as_of=as_of, data=data,
+                    sha256=hash_json(body), fact_ids=tuple(fact_ids),
+                    scope=tuple(scope), assumptions=tuple(assumptions),
+                    params=pairs)
+
+
+@dataclass
+class Certificate:
+    verdict: str
+    rule: str
+    snapshot: Snapshot
+    #: every witness the search returned, each a list of fact-ids in rule order
+    witnesses: list[list[str]]
+    witness_accepted: bool
+    #: hash of the rule's STRUCTURE, names and prose dropped — so a later
+    #: edit can be classified as the same obligation or a different one
+    rule_shape: str
+    #: which of the three attempts settled it: witness, negation, evaluation
+    decided_by: str
+    differential: str
+    relied_on: list[str]
+    kernel_version: str
+    library_sha256: dict[str, str]
+    schema_sha256: str
+    accepted: list[dict[str, Any]]
+    rejected: list[dict[str, Any]]
+    #: artifact ids the proof was checked against
+    artifacts: dict[str, str] = field(default_factory=dict)
+    #: the accepted check in full, including its Lean source, for storage
+    proof: dict[str, Any] | None = None
+    sha256: str = ""
+
+    def __post_init__(self) -> None:
+        # TypeDB functions have bag semantics and no guaranteed order, so the
+        # same decision over the same facts came back with its witnesses in a
+        # different order between runs — and `witnesses` is hashed into
+        # `certificate_sha256`. The certificate for one decision therefore
+        # had no stable identity, which is most of what a certificate is for.
+        # `decide` already sorted when CHOOSING a witness; this makes the
+        # recorded form canonical too, on every construction path.
+        self.witnesses = sorted(list(w) for w in self.witnesses)
+
+    @property
+    def settled(self) -> bool:
+        return self.verdict != "ERROR"
+
+    def as_dict(self) -> dict[str, Any]:
+        body = {
+            "verdict": self.verdict, "rule": self.rule,
+            "snapshot": {"subject": self.snapshot.subject,
+                         "as_of": self.snapshot.as_of,
+                         "sha256": self.snapshot.sha256,
+                         "scope": list(self.snapshot.scope),
+                         "assumptions": list(self.snapshot.assumptions),
+                         "data": self.snapshot.data,
+                         **({"params": dict(self.snapshot.params)}
+                            if self.snapshot.params else {})},
+            "witnesses": self.witnesses,
+            "witness_accepted": self.witness_accepted,
+            # Both of these are STORED beside `certificate-hash` and both
+            # are relied upon: `decisions_after_rule_change` makes its
+            # same-obligation call entirely from `rule-shape`. Leaving them
+            # out of the hash meant either could be altered afterwards and
+            # the hash would still check. `fact_ids` likewise: it is what
+            # `reliance` is written from for a negation verdict.
+            "rule_shape": self.rule_shape,
+            "decided_by": self.decided_by,
+            "fact_ids": list(self.snapshot.fact_ids),
+            "differential": self.differential, "relied_on": self.relied_on,
+            "kernel": self.kernel_version,
+            "library_sha256": self.library_sha256,
+            "schema_sha256": self.schema_sha256,
+            "artifacts": self.artifacts,
+            "accepted": self.accepted, "rejected": self.rejected,
+        }
+        body["certificate_sha256"] = hash_json(body)
+        return body
+
+
+=== SANCTIONS EXECUTION ===
+"""The sanctions-screening use cases, end to end on live TypeDB + Lean.
+
+Four cases on one unchanged core: a party blocked through a two-step
+ownership chain, one whose owner's listing was delisted, a correction that
+retracts an ownership record, and an owner listed after a decision was made.
+Each case asserts its verdict and its impact-analysis hits, so a run that
+reaches the wrong answer exits non-zero rather than printing it.
+
+Every value in the trace comes from the real call: hashes, witnesses, the
+kernel's verdicts and axioms, the facts a verdict relied on, and the
+impact-analysis hits. The clock is scripted, so two runs write the same
+trace byte for byte; `scripts/examples.sh` runs it twice and compares.
+
+    python3 examples/sanctions/run.py      # needs TypeDB 3 and Lean on PATH
+"""
+from __future__ import annotations
+
+import datetime
+import json
+import pathlib
+import sys
+import time
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parents[1])]
+
+from attest import rulec, runner  # noqa: E402
+from attest.kernel import Kernel  # noqa: E402
+from attest.store import Ingest, Store  # noqa: E402
+from domain import Sanctions, SanctionsIngest  # noqa: E402
+
+TRACE: list[dict] = []
+
+
+
+
+class Clock:
+    """A scripted clock. Fixed times, only ever moving forward.
+
+    Wall-clock time made this run unreproducible, and not harmlessly: the
+    as-of time is part of the snapshot hash, so every run rewrote every hash
+    in the trace, and a trace that never comes back the same cannot be
+    checked against anything.
+    """
+
+    START = "2026-10-01T00:00:00"
+
+    def __init__(self) -> None:
+        self.at = datetime.datetime.fromisoformat(self.START)
+
+    def __call__(self) -> str:
+        return self.at.strftime("%Y-%m-%dT%H:%M:%S")
+
+    def tick(self, seconds: int = 60) -> str:
+        """Advance and return the new time: an as-of strictly after every
+        write so far, and still comfortably in the past."""
+        self.at += datetime.timedelta(seconds=seconds)
+        return self()
+
+
+CLOCK = Clock()
+
+#: Decision ids are fresh uuids, so they cannot be reproduced. The trace
+#: gets a stable label instead, in order of creation; the real id is printed
+#: but not committed, since nothing is verified against it.
+LABELS: dict[str, str] = {}
+#: label -> the real id, for the code that has to pass one back to the core
+REAL: dict[str, str] = {}
+
+
+def label(did: str) -> str:
+    """A stable name for a decision, for the trace."""
+    if did not in LABELS:
+        LABELS[did] = f"decision-{len(LABELS) + 1}"
+        REAL[LABELS[did]] = did
+    return LABELS[did]
+
+
+def settle() -> str:
+    """An as-of time strictly after every write so far, and not in the future."""
+    return CLOCK.tick()
+
+FAILURES: list[str] = []
+
+
+def expect(condition: bool, what: str) -> None:
+    """A use case's expected outcome. Every one is checked, and the run
+    exits non-zero if any did not hold."""
+    if not condition:
+        FAILURES.append(what)
+        print(f"  EXPECTATION FAILED: {what}")
+
+
+class UseCase:
+    def __init__(self, key, title, domain, story):
+        self.d = {"key": key, "title": title, "domain": domain,
+                  "story": story, "steps": [], "outcome": None}
+        TRACE.append(self.d)
+
+    def step(self, src, dst, msg, kind="call"):
+        self.d["steps"].append({"from": src, "to": dst, "msg": msg,
+                                "kind": kind})
+
+    def note(self, text):
+        self.d["steps"].append({"kind": "note", "msg": text})
+
+    def outcome(self, text, verdict=None):
+        self.d["outcome"] = {"text": text, "verdict": verdict}
+        print(f"[{self.d['key']}] {text}")
+
+
+def short(h, n=10):
+    return h[:n]
+
+
+def traced_decide(uc, store, domain, kernel, subject, as_of, *, record=True):
+    rule = rulec.load(domain.rule_path)
+    uc.step("Caller", "runner", f"decide {subject} as of {as_of[11:19]}")
+    uc.step("runner", "compiler",
+            f"recompile {rule['id']}, compare Lean file + TypeQL fun + schema hash")
+    started = time.time()
+    cert = runner.decide(store, domain, subject, as_of, kernel=kernel)
+    elapsed = time.time() - started
+    uc.step("compiler", "runner", "no drift", "reply")
+    snap = cert.snapshot
+    counts = ", ".join(f"{k} {len(v)}" for k, v in snap.data.items())
+    uc.step("runner", "TypeDB", f"export snapshot as of {as_of[11:19]} (one read tx)")
+    uc.step("TypeDB", "runner", f"{counts} · sha {short(snap.sha256)}", "reply")
+    uc.step("runner", "TypeDB", "call compiled witness function")
+    if cert.witnesses:
+        uc.step("TypeDB", "runner",
+                "witness " + ", ".join(sorted(cert.witnesses)[0]), "reply")
+    else:
+        uc.step("TypeDB", "runner", "nothing found (not trusted)", "reply")
+    for a in cert.accepted + cert.rejected:
+        how = ("proof term built from witness" if a["name"] == "holds"
+               else "by decide")
+        uc.step("runner", "Lean", f"theorem {a['statement']} := {how}")
+        if a["accepted"]:
+            uc.step("Lean", "runner",
+                    f"ACCEPTED · axioms [{', '.join(a['axioms'])}]", "reply")
+        else:
+            uc.step("Lean", "runner", f"rejected: {a['reason'][:60]}", "error")
+    # `elapsed` measures this machine, not a claim anyone verifies, so it is
+    # printed and not traced — it was the other thing rewriting the trace on
+    # every run.
+    result = {"verdict": cert.verdict, "snapshot": snap.sha256,
+              "witnesses": cert.witnesses, "relied_on": cert.relied_on,
+              "differential": cert.differential,
+              "scope": [s[2] for s in snap.scope], "decision": None}
+    if record and cert.settled:
+        did = runner.record(store, cert, domain.subject_type,
+                            domain.subject_key, CLOCK())
+        runner.govern(store, did, cert.artifacts)
+        result["decision"] = label(did)
+        uc.step("runner", "TypeDB",
+                f"record {label(did)}: proof + reliance {len(cert.relied_on)}"
+                f" + coverage {len(snap.scope)} + governance (one tx)")
+        print(f"       {label(did)} = {did}  ({elapsed:.1f}s)")
+    uc.note(f"verdict {cert.verdict} · differential {cert.differential}")
+    return cert, result
+
+
+def traced_refusal(uc, src, dst, msg, fn, scrub=None):
+    uc.step(src, dst, msg)
+    try:
+        fn()
+    except Exception as exc:  # noqa: BLE001
+        text = f"{type(exc).__name__}: {str(exc).splitlines()[0]}"
+        if scrub is not None:
+            text = scrub(text)
+        uc.step(dst, src, text[:110], "error")
+        return text
+    uc.step(dst, src, "NOT refused", "error")
+    return None
+
+
+def impact(uc, store, domain, fid):
+    uc.step("Ingest", "runner", f"affected_decisions({fid})")
+    hits = runner.affected_decisions(store, fid, domain.scope_anchors)
+    if hits:
+        for h in hits:
+            uc.step("TypeDB", "runner",
+                    f"{label(h['did'])} (was {h['v']}): {h['why']}", "reply")
+    else:
+        uc.step("TypeDB", "runner", "no decisions affected", "reply")
+    return hits
+
+
+# ────────────────────────────────────────────────────── sanctions
+def sanctions_cases():
+    dom = Sanctions()
+    store = Store("ex_sanctions")
+    store.reset(dom.schema_path)
+    runner.sync(store, dom)
+    runner.publish(store, dom, CLOCK())
+    kernel = Kernel(dom.lean.directory)
+    store.write(" ".join(
+        f'insert $x{i} isa party, has lei "{p}";'
+        for i, p in enumerate(["V-ACME", "HOLDCO", "LISTED-X",
+                               "V-CLEAN", "PARENT-Y"])))
+    ing = Ingest(store, clock=CLOCK)
+    s = SanctionsIngest(ing)
+    s.engage("eg-1", "V-ACME", "C-100", "procurement:2026-q4")
+    s.owns("ow-1", "V-ACME", "HOLDCO", "registry:uk")
+    s.owns("ow-2", "HOLDCO", "LISTED-X", "registry:cy")
+    s.list("ls-1", "LISTED-X", "OFAC-SDN", "active", "list:ofac")
+    s.engage("eg-2", "V-CLEAN", "C-200", "procurement:2026-q4")
+    s.owns("ow-3", "V-CLEAN", "PARENT-Y", "registry:de")
+    s.list("ls-2", "PARENT-Y", "EU", "delisted", "list:eu")
+    t1 = settle()
+
+    uc = UseCase("S1", "Blocked through a two-step ownership chain", "sanctions",
+                 "V-ACME is owned by HOLDCO, which is owned by LISTED-X, "
+                 "which has an active OFAC listing.")
+    c1, r1 = traced_decide(uc, store, dom, kernel, "V-ACME", t1)
+    uc.d["result"] = r1
+    uc.outcome(f"{c1.verdict}: relied on {', '.join(c1.relied_on)} "
+               f"(both ownership hops)", c1.verdict)
+    expect(c1.verdict == "Blocked", f"S1 verdict {c1.verdict}, want Blocked")
+    expect({"ow-1", "ow-2", "ls-1"} <= set(c1.relied_on),
+           f"S1 relied on {c1.relied_on}, want both hops and the listing")
+
+    uc = UseCase("S2", "Owner was listed, but the listing is delisted", "sanctions",
+                 "V-CLEAN is owned by PARENT-Y, whose EU listing is delisted.")
+    c2, r2 = traced_decide(uc, store, dom, kernel, "V-CLEAN", t1)
+    uc.d["result"] = r2
+    uc.outcome(f"{c2.verdict}: Lean proved no active listing is reachable",
+               c2.verdict)
+    expect(c2.verdict == "not Blocked", f"S2 verdict {c2.verdict}, "
+                                        f"want not Blocked")
+
+    uc = UseCase("S3", "Correction: an ownership record was wrong", "sanctions",
+                 "The registry entry HOLDCO owned by LISTED-X (ow-2) is retracted.")
+    uc.step("Caller", "Ingest", "retract ow-2")
+    stamp = ing.retract("ow-2")
+    uc.step("Ingest", "TypeDB", f"ow-2 has retracted-at {stamp[11:23]} (ledger CAS)")
+    hits = impact(uc, store, dom, "ow-2")
+    t2 = settle()
+    c3, r3 = traced_decide(uc, store, dom, kernel, "V-ACME", t2)
+    uc.d["result"] = {**r3, "affected": [label(h["did"]) for h in hits]}
+    uc.outcome(f"impact found {len(hits)} decision(s); re-decided {c3.verdict}",
+               c3.verdict)
+    expect(len(hits) == 1, f"S3 impact found {len(hits)} decisions, want 1")
+    expect(c3.verdict == "not Blocked", f"S3 verdict {c3.verdict}, "
+                                        f"want not Blocked")
+
+    uc = UseCase("S4", "Addition: the owner is newly listed", "sanctions",
+                 "PARENT-Y gets a new, active UK listing after S2 was decided.")
+    uc.step("Caller", "Ingest", "list ls-3: PARENT-Y UK-HMT active")
+    s.list("ls-3", "PARENT-Y", "UK-HMT", "active", "list:uk")
+    uc.step("Ingest", "TypeDB", "insert ls-3 with recorded-at (ledger CAS)")
+    hits = impact(uc, store, dom, "ls-3")
+    t3 = settle()
+    c4, r4 = traced_decide(uc, store, dom, kernel, "V-CLEAN", t3)
+    uc.d["result"] = {**r4, "affected": [label(h["did"]) for h in hits]}
+    uc.outcome(f"coverage found {len(hits)} earlier decision(s); "
+               f"re-decided {c4.verdict}", c4.verdict)
+    expect(len(hits) == 1, f"S4 coverage found {len(hits)} decisions, want 1")
+    expect(c4.verdict == "Blocked", f"S4 verdict {c4.verdict}, want Blocked")
+    store.close()
+
+
+
+if __name__ == "__main__":
+    sanctions_cases()
+    out = HERE / "trace.json"
+    out.write_text(json.dumps(TRACE, indent=2) + "\n")
+    print(f"\ntrace: {out}")
+    if FAILURES:
+        print(f"{len(FAILURES)} expectation(s) failed")
+        sys.exit(1)
+    print("all expectations held")

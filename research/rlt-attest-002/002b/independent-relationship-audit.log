@@ -1,0 +1,9 @@
+{"coverage": ["HOLDCO", "LISTED-X", "V-ACME"], "decision": "dec-33da028a1fd2486f", "method": "witness", "non_reliance_facts": [], "reliance": ["eg-1", "ls-1", "ow-1", "ow-2"], "snapshot_facts": ["eg-1", "ls-1", "ow-1", "ow-2"], "status": "PASS", "subject": "V-ACME", "verdict": "Blocked"}
+{"coverage": ["PARENT-Y", "V-CLEAN"], "decision": "dec-801e74e706e14808", "method": "negation", "non_reliance_facts": [], "reliance": ["eg-2", "ls-2", "ow-3"], "snapshot_facts": ["eg-2", "ls-2", "ow-3"], "status": "PASS", "subject": "V-CLEAN", "verdict": "not Blocked"}
+{"coverage": ["HOLDCO", "V-ACME"], "decision": "dec-2096893b7e7d45c6", "method": "negation", "non_reliance_facts": [], "reliance": ["eg-1", "ow-1"], "snapshot_facts": ["eg-1", "ow-1"], "status": "PASS", "subject": "V-ACME", "verdict": "not Blocked"}
+{"coverage": ["PARENT-Y", "V-CLEAN"], "decision": "dec-4e504ad7e4db420e", "method": "witness", "non_reliance_facts": ["ls-2"], "reliance": ["eg-2", "ls-3", "ow-3"], "snapshot_facts": ["eg-2", "ls-2", "ls-3", "ow-3"], "status": "PASS", "subject": "V-CLEAN", "verdict": "Blocked"}
+COVERAGE CORRESPONDENCE: 4/4 PASS
+RELIANCE CORRESPONDENCE: 4/4 PASS
+DECISION ATTRIBUTE CORRESPONDENCE: 4/4 PASS
+NEGATION SNAPSHOT COVERAGE: 2/2 PASS
+INDEPENDENT RELATIONSHIP AUDIT: PASS

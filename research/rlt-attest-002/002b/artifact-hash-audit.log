@@ -1,0 +1,5 @@
+{"artifact": "Sanctions.Rules.Sanctions.OwnedByListed@8b026a29ebff", "calculated_sha256": "8b026a29ebff269be46e9b163539114b98d4d3b419497718f62038af5a2c5150", "digest_matches": true, "identity_matches": true, "kind": "rule-library", "stored_sha256": "8b026a29ebff269be46e9b163539114b98d4d3b419497718f62038af5a2c5150"}
+{"artifact": "Sanctions.Schema@2861f68d5f30", "calculated_sha256": "2861f68d5f30372e6cf44bad23de87f5b4a616bb6032ef51567a885ed15019cd", "digest_matches": true, "identity_matches": true, "kind": "schema-types", "stored_sha256": "2861f68d5f30372e6cf44bad23de87f5b4a616bb6032ef51567a885ed15019cd"}
+{"artifact": "sanctions.owned-by-listed.rule@b27624f86e1c", "calculated_sha256": "b27624f86e1cdf3c4d4f440fcdd196578522a2ca191882a5eb58a7d1f9f519fe", "digest_matches": true, "identity_matches": true, "kind": "rule-source", "stored_sha256": "b27624f86e1cdf3c4d4f440fcdd196578522a2ca191882a5eb58a7d1f9f519fe"}
+ARTIFACT HASH CORRESPONDENCE: 3/3
+ARTIFACT HASH GATE: PASS
